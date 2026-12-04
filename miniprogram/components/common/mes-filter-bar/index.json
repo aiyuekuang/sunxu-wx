@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mes-tabs": "../mes-tabs/index",
+    "mes-bottom-sheet": "../mes-bottom-sheet/index",
+    "mes-icon-button": "../mes-icon-button/index",
+    "mes-app-icon": "../mes-app-icon/index"
+  }
+}

@@ -1,0 +1,1 @@
+<mes-state kind="empty" message="{{message || title}}" actionText="{{actionText}}" bind:action="forwardAction"></mes-state>

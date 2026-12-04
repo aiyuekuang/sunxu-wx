@@ -1,0 +1,17 @@
+<mes-bottom-sheet visible="{{visible}}" title="{{title}}" height="78vh" maxHeight="90vh" hasCustomFooter="{{isMulti}}" bind:close="close">
+  <view class="app-entity-modal">
+    <view wx:if="{{clearable && (selectedKey || chosen.length)}}" class="app-entity-modal__clear-row"><button class="app-entity-modal__clear" bindtap="clear">清除已选</button></view>
+    <view wx:if="{{showSearch}}" class="app-entity-modal__search"><input value="{{keyword}}" placeholder="{{searchPlaceholder}}" confirm-type="search" bindinput="onInput"/><mes-app-icon icon="search" size="36rpx" color="#888"/></view>
+    <scroll-view wx:if="{{categories.length}}" scroll-x class="app-entity-modal__categories"><button class="app-entity-modal__category {{!activeCategoryId ? 'is-active' : ''}}" data-id="" bindtap="changeCategory">全部</button><button wx:for="{{categories}}" wx:key="id" class="app-entity-modal__category {{activeCategoryId === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="changeCategory">{{item.displayName || item.name}}</button></scroll-view>
+    <scroll-view scroll-y class="app-entity-modal__list" bindscrolltolower="loadMore">
+      <view wx:if="{{error}}" class="app-entity-modal__state"><text>{{error}}</text><button bindtap="retry">重试</button></view>
+      <view wx:elif="{{!filtered.length && !loading}}" class="app-entity-modal__empty">{{emptyText}}</view>
+      <view wx:for="{{filtered}}" wx:key="_key" class="app-entity-modal__row {{item._disabled ? 'is-disabled' : ''}}" data-id="{{item._key}}" bindtap="choose">
+        <view class="app-entity-modal__text"><text>{{item.label || item.name}}</text><text wx:if="{{item.sublabel || item.code}}" class="app-entity-modal__sub">{{item.sublabel || item.code}}</text><text wx:if="{{item._disabledReason}}" class="app-entity-modal__reason">{{item._disabledReason}}</text></view>
+        <view class="app-entity-modal__row-actions"><slot icon="extra"/><button wx:if="{{item.extraActionText}}" class="app-entity-modal__extra" data-id="{{item._key}}" catchtap="extra">{{item.extraActionText}}</button><view wx:if="{{isMulti}}" class="app-entity-modal__check {{item._selected ? 'is-selected' : ''}}"><mes-app-icon wx:if="{{item._selected}}" icon="checkmark" size="22rpx" color="#ffffff" aria-hidden="true" /></view></view>
+      </view>
+      <view wx:if="{{loading}}" class="app-entity-modal__state">加载中…</view>
+    </scroll-view>
+  </view>
+  <view wx:if="{{isMulti}}" slot="footer" class="app-entity-modal__footer"><button class="app-entity-modal__cancel" bindtap="close">取消</button><button class="app-entity-modal__confirm" loading="{{busy}}" disabled="{{busy}}" bindtap="confirm">{{confirmText}}（{{chosen.length}}）</button></view>
+</mes-bottom-sheet>

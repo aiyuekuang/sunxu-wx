@@ -1,0 +1,10 @@
+<view class="mes-section mes-section--{{tone}} {{compact ? 'mes-section--compact' : ''}} {{noPadding ? 'mes-section--no-padding' : ''}}">
+  <view wx:if="{{title || subtitle}}" class="mes-section__header">
+    <view class="mes-section__heading">
+      <view wx:if="{{title}}" class="mes-section__title">{{title}}</view>
+      <view wx:if="{{subtitle}}" class="mes-section__subtitle">{{subtitle}}</view>
+    </view>
+    <slot name="actions" />
+  </view>
+  <slot />
+</view>

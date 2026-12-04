@@ -1,0 +1,1 @@
+<t-tag class="mes-badge mes-badge--{{displayTone}} {{sizeClass}}" style="{{customStyle}}" theme="{{displayTone === 'error' ? 'danger' : displayTone === 'muted' ? 'default' : displayTone}}" size="{{sizeClass ? 'small' : 'medium'}}" variant="light" shape="round" aria-label="{{displayLabel}}">{{displayLabel}}</t-tag>

@@ -1,0 +1,6 @@
+<view class="mes-field mes-field--{{variant}} {{first ? 'mes-field--first' : ''}} {{error ? 'mes-field--error' : ''}}">
+  <view wx:if="{{label}}" class="mes-field__label-row"><view class="mes-field__label"><text wx:if="{{required}}" class="mes-field__required">* </text>{{label}}</view><view class="mes-field__label-actions"><slot name="labelExtra"/><mes-icon-button wx:if="{{help}}" class="mes-field__help" icon="info-circle" iconSize="28rpx" size="compact" label="{{label}}帮助" bind:action="onHelp" /></view></view>
+  <slot />
+  <view wx:if="{{hint}}" class="mes-field__hint">{{hint}}</view>
+  <view wx:if="{{error}}" class="mes-field__error" role="alert">{{error}}</view>
+</view>

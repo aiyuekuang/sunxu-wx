@@ -1,0 +1,1 @@
+.app-filter-quick{display:flex;align-items:center;gap:8rpx;min-height:68rpx;padding:0 14rpx;margin:0;background:transparent;color:#222;white-space:nowrap;font-size:24rpx}.app-filter-quick__label{font-size:25rpx}.app-filter-quick__value{max-width:180rpx;overflow:hidden;text-overflow:ellipsis;color:#777}.app-filter-quick.is-active .app-filter-quick__value{color:#1677ff}

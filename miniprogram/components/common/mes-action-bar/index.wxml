@@ -1,0 +1,1 @@
+<view class="mes-action-bar mes-action-bar--{{variant}} custom-class" style="{{resolvedStyle}}"><slot /></view>

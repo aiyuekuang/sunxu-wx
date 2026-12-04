@@ -1,0 +1,1 @@
+<mes-filter-bar tabs="{{tabs}}" activeTab="{{activeTab}}" quickFilters="{{quickFilters}}" values="{{values}}" bind:change="forwardChange" bind:quickaction="forwardQuickAction"></mes-filter-bar>

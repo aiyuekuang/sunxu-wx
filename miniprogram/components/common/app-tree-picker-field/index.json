@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "mes-field": "../mes-field/index",
+    "app-drill-down-tree-picker": "../app-drill-down-tree-picker/index",
+    "mes-icon-button": "../mes-icon-button/index",
+    "mes-app-icon": "../mes-app-icon/index"
+  }
+}

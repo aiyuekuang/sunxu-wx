@@ -1,0 +1,5 @@
+<view class="mes-picker">
+  <picker class="mes-picker__native" mode="{{mode}}" range="{{range}}" range-key="{{rangeKey}}" value="{{value}}" start="{{start}}" end="{{end}}" disabled="{{disabled}}" bindchange="onChange">
+    <slot />
+  </picker>
+</view>

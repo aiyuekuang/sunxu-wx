@@ -1,0 +1,1 @@
+<view wx:if="{{permitted}}" class="app-permission-guard"><slot/></view><view wx:elif="{{showFallback}}" class="app-permission-guard__fallback" role="status">{{deniedMessage}}</view>

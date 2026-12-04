@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "app-page-header": "../app-page-header/index",
+    "mes-state": "../mes-state/index"
+  }
+}

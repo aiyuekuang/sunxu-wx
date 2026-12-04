@@ -1,0 +1,35 @@
+<view class="mes-date-range-query">
+  <view class="field">
+    <view class="label">{{startPlaceholder}}</view>
+    <mes-picker
+      mode="date"
+      value="{{startDate}}"
+      end="{{endDate}}"
+      disabled="{{disabled}}"
+      bind:change="onStartChange"
+    >
+      <view class="value {{startDate ? '' : 'value--placeholder'}}">{{startDate || startPlaceholder}}</view>
+    </mes-picker>
+  </view>
+  <view class="separator">至</view>
+  <view class="field">
+    <view class="label">{{endPlaceholder}}</view>
+    <mes-picker
+      mode="date"
+      value="{{endDate}}"
+      start="{{startDate}}"
+      disabled="{{disabled}}"
+      bind:change="onEndChange"
+    >
+      <view class="value {{endDate ? '' : 'value--placeholder'}}">{{endDate || endPlaceholder}}</view>
+    </mes-picker>
+  </view>
+  <button
+    wx:if="{{showButton}}"
+    class="query-button"
+    hover-class="query-button--active"
+    disabled="{{disabled}}"
+    aria-label="{{buttonText}}"
+    bindtap="onSearch"
+  >{{buttonText}}</button>
+</view>

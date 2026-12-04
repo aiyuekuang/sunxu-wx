@@ -1,0 +1,1 @@
+Component({ properties: { records: { type: Array, value: [] }, loading: { type: Boolean, value: false } }, methods: { onSelect(event: { currentTarget?: { dataset?: { id?: string } } }) { this.triggerEvent("select", { id: event.currentTarget?.dataset?.id }); } } });

@@ -1,0 +1,10 @@
+<mes-bottom-sheet visible="{{visible}}" title="{{viewTitle || title}}" subtitle="{{subtitleText}}" showFooter="{{!!confirmText}}" showReset="{{false}}" cancelText="关闭" confirmText="{{confirmText}}" confirmDisabled="{{confirmDisabled}}" confirmDisabledHint="{{confirmDisabledHint}}" busy="{{loading}}" bind:close="close" bind:confirm="onConfirm">
+  <view class="app-batch-result">
+    <text wx:if="{{mode === 'loading'}}" class="app-batch-result__loading">正在服务端预检，请稍候…</text>
+    <view wx:if="{{countItems.length}}" class="app-batch-result__counts"><view wx:for="{{countItems}}" wx:key="label"><text class="is-{{item.tone}}">{{item.value}}</text><text>{{item.label}}</text></view></view>
+    <text wx:if="{{mode === 'preview' && preview.blocked > 0}}" class="app-batch-result__hint">请先取消勾选阻断项，再重新预检。</text>
+    <view wx:if="{{mode === 'result' && result.status === 'PROCESSING'}}" class="app-batch-result__hint">服务端仍在处理。使用“查询执行结果”获取同一批次状态。</view>
+    <view wx:for="{{summaryWarnings}}" wx:key="index" class="app-batch-result__hint">{{item}}</view>
+    <scroll-view wx:if="{{displayItems.length}}" scroll-y class="app-batch-result__list"><view wx:for="{{displayItems}}" wx:key="id" class="app-batch-result__row" data-index="{{index}}" bindtap="onItem"><view class="app-batch-result__copy"><text class="app-batch-result__name">{{item._label}}</text><text wx:if="{{item._message}}" class="app-batch-result__message">{{item._message}}</text></view><text class="is-{{item._tone}}">{{item._status}}</text></view></scroll-view>
+  </view>
+</mes-bottom-sheet>

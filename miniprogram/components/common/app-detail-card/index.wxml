@@ -1,0 +1,8 @@
+<mes-section title="{{title}}" subtitle="{{subtitle}}" tone="{{tone}}" compact="{{compact}}" noPadding="{{noPadding}}">
+  <view slot="actions"><slot name="right" /></view>
+  <view wx:if="{{label || value}}" class="app-detail-card__row {{last ? 'app-detail-card__row--last' : ''}}" role="{{pressable ? 'button' : 'group'}}" bindtap="onPress">
+    <text class="app-detail-card__label">{{label}}</text>
+    <view class="app-detail-card__value"><text wx:if="{{value}}">{{value}}</text><mes-app-icon wx:if="{{pressable}}" class="app-detail-card__chevron" icon="chevron-forward" size="30rpx" color="#888888" aria-hidden="true" /></view>
+  </view>
+  <slot />
+</mes-section>

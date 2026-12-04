@@ -1,0 +1,1 @@
+<mes-state kind="loading" message="{{message}}"></mes-state>

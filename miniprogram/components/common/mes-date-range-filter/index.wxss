@@ -1,0 +1,29 @@
+.mes-date-range-filter__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 8rpx 0 24rpx;
+}
+
+.mes-date-range-filter__field {
+  display: flex;
+  min-height: 80rpx;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.mes-date-range-filter__label {
+  color: var(--mes-color-textSecondary, #666666);
+  font-size: var(--mes-font-body, 28rpx);
+}
+
+.mes-date-range-filter__value {
+  min-width: 220rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 12rpx;
+  background: var(--mes-color-surfaceSecondary, #f5f6f8);
+  color: var(--mes-color-text, #1a1a1a);
+  font-size: var(--mes-font-body, 28rpx);
+  text-align: right;
+}

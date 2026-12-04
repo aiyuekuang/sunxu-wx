@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mes-badge": "../mes-badge/index"
+  }
+}

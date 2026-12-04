@@ -1,0 +1,73 @@
+.mes-date-range-query {
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  margin-bottom: 8rpx;
+  color: #64748b;
+  font-size: 0.7857rem;
+  line-height: 1.2;
+}
+
+.value {
+  box-sizing: border-box;
+  height: 72rpx;
+  padding: 0 12rpx;
+  border: 1rpx solid #e5e7eb;
+  border-radius: 14rpx;
+  background: #f8fafc;
+  color: #111827;
+  font-size: 0.8571rem;
+  line-height: 70rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value--placeholder {
+  color: #94a3b8;
+}
+
+.separator {
+  flex-shrink: 0;
+  padding-bottom: 24rpx;
+  color: #94a3b8;
+  font-size: 0.8571rem;
+  line-height: 1;
+}
+
+.query-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: 72rpx;
+  margin: 0;
+  padding: 0 28rpx;
+  border: 0;
+  border-radius: 14rpx;
+  background: #1677ff;
+  color: #ffffff;
+  font-size: 0.8571rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.query-button::after {
+  border: 0;
+}
+
+.query-button--active {
+  opacity: 0.85;
+}

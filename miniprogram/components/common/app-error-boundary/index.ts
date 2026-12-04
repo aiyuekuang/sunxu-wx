@@ -1,0 +1,1 @@
+Component({ properties: { failed: { type: Boolean, value: false }, errorMessage: { type: String, value: "页面暂时无法显示" }, retryText: { type: String, value: "重试" } }, methods: { retry() { this.triggerEvent("retry"); } } });

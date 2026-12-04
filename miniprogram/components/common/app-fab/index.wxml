@@ -1,0 +1,1 @@
+<mes-fab label="{{label}}" permission="{{permission}}" visible="{{visible}}" bind:action="forwardAction"></mes-fab>

@@ -1,0 +1,10 @@
+.mes-search-bar { display: flex; box-sizing: border-box; width: 100%; min-width: 0; margin: 0 0 20rpx; }
+.mes-search-bar--inline { width: 100%; min-width: 0; flex: 1 1 0%; margin: 0; }
+.mes-search-control { display: flex; align-items: center; box-sizing: border-box; width: 100%; min-width: 0; }
+.mes-search-control__input { box-sizing: border-box; height: 80rpx !important; min-width: 0; padding: 0 18rpx !important; border: 1rpx solid var(--mes-color-border, #EBEBEB) !important; border-radius: 12rpx !important; background: var(--mes-color-surfaceSecondary, #F5F6F8) !important; }
+.mes-search-control__keyword { box-sizing: border-box; flex: 1 1 0%; min-width: 0; min-height: 48rpx !important; padding: 0 10rpx !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; font-size: 28rpx !important; line-height: 48rpx !important; }
+.mes-search-control__input.t-is-focused { border-color: var(--mes-color-primary, #1677FF) !important; background: var(--mes-color-background, #F5F6F8) !important; }
+.mes-search-control__input.t-is-focused .t-icon { color: var(--mes-color-primary, #1677FF) !important; }
+.mes-search-control__action { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 80rpx; margin-left: 8rpx !important; padding: 0 18rpx; border-radius: 10rpx; color: var(--mes-color-primary, #1677FF) !important; font-size: 28rpx !important; font-weight: 600; white-space: nowrap; }
+.mes-search-bar--pill .mes-search-control__input { border: 0 !important; border-radius: 999rpx !important; background: var(--mes-color-surfaceSecondary, #F5F6F8) !important; }
+.mes-search-bar--pill .mes-search-control__input.t-is-focused { border: 0 !important; background: var(--mes-color-background, #F5F6F8) !important; }

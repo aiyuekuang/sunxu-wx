@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "app-fab": "../app-fab/index",
+    "app-page-header": "../app-page-header/index",
+    "mes-search-bar": "../mes-search-bar/index",
+    "mes-state": "../mes-state/index",
+    "mes-app-icon": "../mes-app-icon/index"
+  }
+}

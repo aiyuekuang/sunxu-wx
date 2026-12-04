@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "mes-field": "../mes-field/index",
+    "mes-icon-button": "../mes-icon-button/index"
+  }
+}

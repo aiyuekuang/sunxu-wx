@@ -1,0 +1,1 @@
+<mes-search-bar value="{{value}}" placeholder="{{placeholder}}" mode="{{mode}}" disabled="{{disabled}}" loading="{{loading}}" bind:input="forwardInput" bind:search="forwardSearch" bind:clear="forwardClear"></mes-search-bar>

@@ -1,0 +1,4 @@
+<view class="info-row {{variant === 'profile' ? 'profile-row' : ''}} {{first ? 'first-row' : ''}} {{last ? 'last-row' : ''}}">
+  <text class="info-label">{{label}}</text>
+  <text class="info-value {{tone}}">{{value}}</text>
+</view>

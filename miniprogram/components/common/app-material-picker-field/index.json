@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "app-entity-picker-field": "../app-entity-picker-field/index"
+  }
+}

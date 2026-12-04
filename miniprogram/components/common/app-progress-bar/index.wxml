@@ -1,0 +1,1 @@
+<mes-progress value="{{displayValue}}" tone="{{displayTone}}" color="{{displayColor}}" strokeWidth="{{strokeWidth || height * 2}}" ariaLabel="{{ariaLabel}}"></mes-progress>

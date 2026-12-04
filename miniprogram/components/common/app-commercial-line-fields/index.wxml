@@ -1,0 +1,1 @@
+<view class="app-commercial-fields"><view wx:for="{{fields}}" wx:key="key" class="app-commercial-fields__field"><text class="app-commercial-fields__label">{{item.label}}</text><input value="{{item.value}}" placeholder="{{item.placeholder}}" disabled="{{disabled || item.disabled}}" data-key="{{item.key}}" bindinput="onInput"/></view></view>

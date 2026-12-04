@@ -1,0 +1,11 @@
+<button
+  class="mes-icon-button mes-icon-button--{{size}} {{active ? 'mes-icon-button--active' : ''}} {{disabled ? 'mes-icon-button--disabled' : ''}}"
+  bindtap="onTap"
+  disabled="{{disabled}}"
+  aria-label="{{label}}"
+  aria-haspopup="{{hasPopup}}"
+  aria-expanded="{{expanded}}"
+  aria-pressed="{{pressed}}"
+>
+  <mes-app-icon icon="{{icon}}" size="{{iconSize}}" color="{{iconColor || '#666666'}}" aria-hidden="true" />
+</button>

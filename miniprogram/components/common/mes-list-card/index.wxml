@@ -1,0 +1,1 @@
+<view class="mes-list-card {{compact ? 'mes-list-card--compact' : ''}} {{noPadding ? 'mes-list-card--no-padding' : ''}}"><slot /></view>

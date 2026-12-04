@@ -1,0 +1,1 @@
+Component({ properties: { label: { type: String, value: '' }, required: { type: Boolean, value: false }, hint: { type: String, value: '' }, help: { type: String, value: '' }, error: { type: String, value: '' } }, methods: { forwardHelp(event: unknown) { this.triggerEvent('help', (event as { detail?: unknown })?.detail); } } });

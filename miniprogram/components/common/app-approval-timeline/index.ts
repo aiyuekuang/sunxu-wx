@@ -1,0 +1,1 @@
+Component({ properties: { steps: { type: Array, value: [] }, currentIndex: { type: Number, value: -1 } }, methods: { onSelect(event: { currentTarget?: { dataset?: { index?: number } } }) { this.triggerEvent("select", { index: Number(event.currentTarget?.dataset?.index) }); } } });

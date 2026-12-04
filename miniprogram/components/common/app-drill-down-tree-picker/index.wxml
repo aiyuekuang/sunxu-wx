@@ -1,0 +1,20 @@
+<mes-bottom-sheet visible="{{visible}}" title="{{title}}" height="68vh" maxHeight="86vh" bind:close="close">
+  <view class="app-tree-picker">
+    <view class="app-tree-picker__crumbs">
+      <text class="app-tree-picker__back" bindtap="back">{{path.length ? '‹ 上一级' : '全部'}}</text>
+      <text wx:for="{{path}}" wx:key="id"> / {{item.label || item.name}}</text>
+    </view>
+    <view wx:if="{{error}}" class="app-tree-picker__state"><text>{{error}}</text><button bindtap="retry">重试</button></view>
+    <view wx:elif="{{loading}}" class="app-tree-picker__state">加载中…</view>
+    <scroll-view wx:else scroll-y class="app-tree-picker__list">
+      <view wx:for="{{currentNodes}}" wx:key="id" class="app-tree-picker__row" data-index="{{index}}" bindtap="enter">
+        <text>{{item.label || item.name}}</text>
+        <view class="app-tree-picker__row-actions">
+          <slot name="extra" />
+          <button wx:if="{{allowSelectParent && item.children.length}}" data-index="{{index}}" catchtap="selectParent">选择</button>
+          <mes-app-icon wx:if="{{item.children.length}}" icon="chevron-forward" size="30rpx" color="#888888" aria-hidden="true" /><text wx:else>选择</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</mes-bottom-sheet>

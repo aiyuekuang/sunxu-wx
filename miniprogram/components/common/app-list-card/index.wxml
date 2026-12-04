@@ -1,0 +1,3 @@
+<view class="app-list-card {{pressable ? 'app-list-card--pressable' : ''}} {{disabled ? 'app-list-card--disabled' : ''}}" role="{{pressable ? 'button' : 'article'}}" aria-label="{{accessibilityLabel}}" aria-description="{{accessibilityHint}}" bindtap="onPress" bindlongpress="onLongPress">
+  <mes-list-card compact="{{compact}}" noPadding="{{noPadding}}"><slot /></mes-list-card>
+</view>

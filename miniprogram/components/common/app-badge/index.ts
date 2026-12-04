@@ -1,0 +1,1 @@
+Component({ properties: { label: { type: String, value: '' }, variant: { type: String, value: 'default' }, color: { type: String, value: '' }, bg: { type: String, value: '' }, size: { type: String, value: 'md' } } });

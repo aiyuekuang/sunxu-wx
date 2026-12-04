@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+miniprogram_dist/
+.sunxu-wx-build-*/
+*.tgz

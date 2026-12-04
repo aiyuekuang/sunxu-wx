@@ -1,0 +1,68 @@
+<view wx:if="{{tabs.length || quickFilters.length || customFilters.length || actions.length}}" class="filter-bar {{fullBleed ? 'filter-bar--full-bleed' : ''}}">
+  <view wx:if="{{quickFilters.length || customFilters.length || actions.length}}" class="quick-filter-row">
+    <scroll-view class="quick-filter-scroll" scroll-x show-scrollbar="{{false}}">
+      <view class="quick-filter-list">
+        <view
+          wx:for="{{quickFilterItems}}"
+          wx:key="key"
+          class="quick-filter {{values[item.key] ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="openQuickFilter"
+        >
+          <text class="quick-filter-text">{{item.selectedLabel || item.label}}</text>
+          <mes-app-icon class="quick-filter-arrow" icon="chevron-down" size="24rpx" aria-hidden="true" />
+        </view>
+        <view
+          wx:for="{{customFilters}}"
+          wx:for-item="filter"
+          wx:key="key"
+          class="quick-filter {{filter.value ? 'active' : ''}}"
+          data-key="{{filter.key}}"
+          bindtap="openCustomFilter"
+        >
+          <text class="quick-filter-text">{{filter.value || filter.label}}</text>
+          <mes-icon-button wx:if="{{filter.value}}" icon="close" iconSize="28rpx" size="compact" actionKey="{{filter.key}}" label="清除{{filter.label}}筛选" catch:action="clearCustomFilterAction" />
+          <mes-app-icon wx:else class="quick-filter-arrow" icon="chevron-down" size="24rpx" aria-hidden="true" />
+        </view>
+        <mes-icon-button
+          wx:for="{{actions}}"
+          wx:for-item="action"
+          wx:key="key"
+          icon="{{action.icon}}"
+          iconSize="40rpx"
+          label="{{action.label}}"
+          actionKey="{{action.key}}"
+          active="{{action.active}}"
+          pressed="{{action.active}}"
+          bind:action="onToolbarAction"
+        />
+      </view>
+    </scroll-view>
+    <view wx:if="{{showReset && hasActiveFilters}}" class="quick-filter-reset" bindtap="resetFilters">重置</view>
+  </view>
+
+  <mes-tabs wx:if="{{tabs.length}}" items="{{tabItems}}" activeKey="{{activeTab}}" full-bleed="{{fullBleed}}" bindchange="onMesTabsChange" />
+
+  <mes-bottom-sheet visible="{{panelVisible}}" title="{{activeFilterLabel}}" bind:close="closePanel">
+    <view class="filter-panel-options">
+      <view
+        class="filter-option {{activeValue === '' ? 'selected' : ''}}"
+        data-value=""
+        bindtap="selectQuickOption"
+      >
+        <text>全部</text>
+        <mes-app-icon wx:if="{{activeValue === ''}}" class="filter-check" icon="checkmark" size="28rpx" color="#1677ff" aria-hidden="true" />
+      </view>
+      <view
+        wx:for="{{activeOptions}}"
+        wx:key="value"
+        class="filter-option {{activeValue === item.value ? 'selected' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectQuickOption"
+      >
+        <text>{{item.label}}</text>
+        <mes-app-icon wx:if="{{activeValue === item.value}}" class="filter-check" icon="checkmark" size="28rpx" color="#1677ff" aria-hidden="true" />
+      </view>
+    </view>
+  </mes-bottom-sheet>
+</view>

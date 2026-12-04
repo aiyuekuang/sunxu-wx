@@ -1,0 +1,33 @@
+{
+  "name": "sunxu-wx",
+  "version": "0.1.0",
+  "description": "Sunxu native WeChat Mini Program components",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiyuekuang/sunxu-wx.git"
+  },
+  "main": "miniprogram_dist/index.js",
+  "types": "miniprogram_dist/index.d.ts",
+  "miniprogram": "miniprogram_dist",
+  "files": [
+    "miniprogram_dist",
+    "docs/component-catalog.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.16.0"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "5.2.3",
+    "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

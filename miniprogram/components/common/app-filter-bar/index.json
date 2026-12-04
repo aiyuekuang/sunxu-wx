@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "mes-filter-bar": "../mes-filter-bar/index"
+  }
+}

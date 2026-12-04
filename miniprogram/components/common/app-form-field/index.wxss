@@ -1,0 +1,15 @@
+.app-form-field__extras,
+.app-form-field__input {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.app-form-field__input {
+  width: 100%;
+}
+
+.app-form-field__secure {
+  flex: 0 0 auto;
+  margin: 0 4rpx;
+}

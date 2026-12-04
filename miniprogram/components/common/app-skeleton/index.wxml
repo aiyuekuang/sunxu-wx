@@ -1,0 +1,1 @@
+<t-skeleton loading="{{loading}}" rowCol="{{rows}}" animation="{{animation}}"><slot/></t-skeleton>

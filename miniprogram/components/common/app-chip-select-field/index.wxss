@@ -1,0 +1,1 @@
+.app-chip-select__chips{display:flex;flex-wrap:wrap;gap:12rpx}.app-chip-select__chip{min-height:62rpx;padding:0 20rpx;margin:0;border:1rpx solid #e5e7eb;border-radius:999rpx;background:#f5f6f8;color:#555;font-size:24rpx}.app-chip-select__chip.is-selected{border-color:#1677ff;background:#e8f3ff;color:#1677ff;font-weight:600}

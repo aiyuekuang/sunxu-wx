@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "mes-bottom-sheet": "../mes-bottom-sheet/index"
+  }
+}

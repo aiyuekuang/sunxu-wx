@@ -1,0 +1,1 @@
+<text class="app-text app-text--{{tone}} app-text--{{size}} app-text--{{weight}} {{lines > 0 ? 'app-text--clamped' : ''}}" style="-webkit-line-clamp: {{lines}};" decode="{{true}}">{{value}}<slot /></text>

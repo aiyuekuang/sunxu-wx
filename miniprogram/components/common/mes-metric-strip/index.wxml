@@ -1,0 +1,7 @@
+<view class="metric-strip columns-{{columns}}">
+  <view wx:for="{{items}}" wx:key="label" class="metric-item">
+    <view class="metric-value {{item.tone}}">{{item.value}}</view>
+    <view class="metric-label">{{item.label}}</view>
+    <view wx:if="{{item.hint}}" class="metric-hint">{{item.hint}}</view>
+  </view>
+</view>

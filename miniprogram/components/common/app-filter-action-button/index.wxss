@@ -1,0 +1,2 @@
+
+.app-filter-action{position:relative;display:flex;align-items:center;justify-content:center;min-height:96rpx}.app-filter-action__count{position:absolute;top:7rpx;right:2rpx;min-width:28rpx;padding:0 6rpx;border-radius:999rpx;background:#e5484d;color:#fff;text-align:center;font-size:18rpx;line-height:28rpx}.app-filter-action__label{margin-left:2rpx;color:#555;font-size:23rpx}

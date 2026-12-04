@@ -1,0 +1,22 @@
+.mes-state {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mes-state-min-height, 96rpx);
+  padding: var(--mes-space-section, 24rpx);
+  margin-bottom: var(--mes-space-section-gap, 24rpx);
+  color: var(--mes-color-textSecondary, #666666);
+  background: var(--mes-color-surface, #FFFFFF);
+  border: 1rpx solid var(--mes-color-border, #EBEBEB);
+  border-radius: var(--mes-radius-card, 10rpx);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.mes-state--error,
+.mes-state--forbidden { color: var(--mes-color-error, #FF3141); background: var(--mes-color-errorLight, #FFF2F3); border-color: var(--mes-color-error, #FF3141); }
+.mes-state--success { color: var(--mes-color-success, #00B578); background: var(--mes-color-successLight, #E8FFF5); }
+.mes-state--warning { color: var(--mes-color-warning, #FF8F1F); background: var(--mes-color-warningLight, #FFF5E8); }
+.mes-state__message { white-space: pre-wrap; }
+.mes-state__action { width: 100%; margin-top: var(--mes-space-block, 16rpx); }
+
+.mes-state--plain { min-height: 0; padding: 34rpx 20rpx; margin: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }

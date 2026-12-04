@@ -1,0 +1,22 @@
+<view
+  wx:if="{{(!compact && (title || subtitle || caption)) || (compact && count > 0) || (actionText && canShowAction) || badgeText}}"
+  class="section-header {{variant === 'page' ? 'page-header' : ''}} {{compact ? 'compact-header' : ''}}"
+>
+  <view wx:if="{{!compact}}" class="header-main">
+    <view class="header-title {{variant === 'page' ? 'page-title' : ''}}">
+      {{title}}
+      <mes-badge wx:if="{{count > 0}}" class="header-count" label="{{count}}" tone="primary" size="sm" />
+    </view>
+    <view wx:if="{{subtitle}}" class="header-subtitle">{{subtitle}}</view>
+    <view wx:if="{{caption}}" class="header-caption">{{caption}}</view>
+  </view>
+  <view wx:elif="{{count > 0}}" class="compact-count">共 {{count}} 条</view>
+  <button
+    wx:if="{{actionText && canShowAction}}"
+    class="header-action {{actionSize === 'wide' ? 'header-action-wide' : ''}}"
+    hover-class="header-action-active"
+    bindtap="handleAction"
+    loading="{{actionLoading}}"
+  >{{actionText}}</button>
+  <mes-badge wx:elif="{{badgeText}}" label="{{badgeText}}" tone="{{badgeTone}}" />
+</view>

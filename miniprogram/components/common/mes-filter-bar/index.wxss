@@ -1,0 +1,105 @@
+.filter-bar {
+  width: 100%;
+  margin-bottom: 18rpx;
+}
+
+.filter-bar--full-bleed {
+  width: auto;
+  margin: 0 -24rpx 18rpx;
+}
+
+.quick-filter-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.quick-filter-list {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.quick-filter-row {
+  display: flex;
+  align-items: center;
+  min-height: 76rpx;
+  padding: 0 12rpx;
+  background: var(--mes-color-surfaceSecondary, #f5f6f8);
+  border-bottom: 1rpx solid var(--mes-color-border, #EBEBEB);
+}
+
+.filter-bar--full-bleed .quick-filter-row {
+  padding-right: 24rpx;
+  padding-left: 24rpx;
+  background: var(--mes-color-background, #f5f6f8);
+  border-bottom: 0;
+}
+
+.quick-filter-scroll {
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-filter-list {
+  min-height: 76rpx;
+  align-items: center;
+  gap: 10rpx;
+  padding: 10rpx 0;
+}
+
+.quick-filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 64rpx;
+  padding: 0 10rpx;
+  color: var(--mes-color-text, #1a1a1a);
+  font-size: 26rpx;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.quick-filter.active {
+  color: var(--mes-color-primary, #1677ff);
+}
+
+.quick-filter-text {
+  max-width: 300rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-filter-arrow {
+  flex: 0 0 auto;
+  margin-left: 8rpx;
+  color: var(--mes-color-textSecondary, #666666);
+}
+
+.quick-filter-reset {
+  flex: 0 0 auto;
+  padding: 10rpx 8rpx 10rpx 12rpx;
+  color: var(--mes-color-primary, #1677ff);
+  font-size: 24rpx;
+}
+
+.filter-panel-options { padding-bottom: 8rpx; }
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 86rpx;
+  border-bottom: 1rpx solid var(--mes-color-border, #EBEBEB);
+  color: var(--mes-color-text, #1A1A1A);
+  font-size: var(--mes-font-body, 28rpx);
+}
+
+.filter-option.selected {
+  color: var(--mes-color-primary, #1677FF);
+  font-weight: 600;
+}
+
+.filter-check {
+  color: var(--mes-color-primary, #1677FF);
+  font-size: 1.0714rem;
+}

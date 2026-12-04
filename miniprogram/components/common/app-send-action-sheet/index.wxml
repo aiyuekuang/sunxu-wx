@@ -1,0 +1,29 @@
+<mes-bottom-sheet
+  visible="{{visible}}"
+  title="{{title}}"
+  subtitle="{{subtitle}}"
+  showFooter="{{true}}"
+  showReset="{{false}}"
+  cancelText=""
+  confirmText="{{confirmText}}"
+  confirmDisabled="{{busy || loading || !displaySelectedKey}}"
+  confirmDisabledHint="{{loading ? loadingText : '请选择发送方式'}}"
+  busy="{{busy}}"
+  bind:close="close"
+  bind:confirm="confirm"
+>
+  <view class="app-send-sheet">
+    <view wx:if="{{messageContent}}" class="app-send-sheet__message">
+      <text class="app-send-sheet__message-title">{{messageBoxTitle}}</text>
+      <text selectable>{{messageContent}}</text>
+    </view>
+    <view wx:if="{{loading}}" class="app-send-sheet__state">{{loadingText}}</view>
+    <view wx:elif="{{!displayOptions.length}}" class="app-send-sheet__state">{{emptyText}}</view>
+    <block wx:else>
+      <view wx:for="{{displayOptions}}" wx:key="_key" class="app-send-sheet__option {{item._selected ? 'is-selected' : ''}}" data-key="{{item._key}}" bindtap="choose">
+        <view class="app-send-sheet__copy"><text>{{item.label}}</text><text wx:if="{{item.target || item.tagText}}" class="app-send-sheet__tag">{{item.tagText || item.target}}</text></view>
+        <mes-app-icon wx:if="{{item._selected}}" class="app-send-sheet__check" icon="checkmark" size="30rpx" color="#1677ff" aria-hidden="true" />
+      </view>
+    </block>
+  </view>
+</mes-bottom-sheet>

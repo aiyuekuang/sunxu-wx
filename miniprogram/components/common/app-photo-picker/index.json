@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "mes-icon-button": "../mes-icon-button/index",
+    "mes-app-icon": "../mes-app-icon/index"
+  }
+}

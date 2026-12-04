@@ -1,0 +1,22 @@
+<mes-field label="{{label}}" required="{{required}}" error="{{error}}" help="{{help}}" bind:help="forwardHelp">
+  <view class="app-picker-field__controls">
+    <button class="app-picker-field__control {{disabled ? 'is-disabled' : ''}}" disabled="{{disabled}}" bindtap="open">
+      <text class="{{displayValue ? '' : 'is-placeholder'}}">{{displayValue || placeholder}}</text>
+      <mes-app-icon class="app-picker-field__chevron" icon="chevron-forward" size="30rpx" color="#888888" aria-hidden="true" />
+    </button>
+    <mes-icon-button wx:if="{{clearable && value && !disabled}}" class="app-picker-field__clear" icon="close" iconSize="32rpx" size="compact" label="清除{{label}}" bind:action="clear" />
+  </view>
+  <text wx:if="{{disabled && disabledReason}}" class="app-picker-field__disabled-reason">{{disabledReason}}</text>
+  <mes-bottom-sheet visible="{{visible}}" title="{{label || '请选择'}}" bind:close="close">
+    <view class="app-picker-sheet">
+      <input wx:if="{{searchable}}" class="app-picker-sheet__search" value="{{keyword}}" placeholder="搜索" bindinput="onSearch" />
+      <view wx:if="{{!filteredOptions.length}}" class="app-picker-sheet__empty">暂无可选项</view>
+      <scroll-view wx:else scroll-y class="app-picker-sheet__list">
+        <view wx:for="{{filteredOptions}}" wx:key="index" class="app-picker-sheet__option {{item._selected ? 'is-selected' : ''}} {{item.disabled || item.disabledReason ? 'is-disabled' : ''}}" data-index="{{index}}" bindtap="choose">
+          <text>{{item.label || item.name}}</text>
+          <text wx:if="{{item.disabledReason}}" class="app-picker-sheet__reason">{{item.disabledReason}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </mes-bottom-sheet>
+</mes-field>

@@ -1,0 +1,1 @@
+Component({ properties: { fields: { type: Array, value: [] }, disabled: { type: Boolean, value: false } }, methods: { onInput(event: { currentTarget?: { dataset?: { key?: string } }; detail?: { value?: string } }) { if (this.properties.disabled) return; this.triggerEvent("change", { key: event.currentTarget?.dataset?.key, value: event.detail?.value || "" }); } } });

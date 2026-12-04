@@ -1,0 +1,28 @@
+.mes-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--mes-space-section, 24rpx);
+  margin-bottom: var(--mes-space-section-gap, 24rpx);
+  background: var(--mes-color-surface, #FFFFFF);
+  border: 1rpx solid var(--mes-color-border, #EBEBEB);
+  border-radius: var(--mes-radius-card, 10rpx);
+  box-shadow: var(--mes-shadow-card, 0 2rpx 12rpx rgba(0, 0, 0, 0.04));
+  overflow-wrap: anywhere;
+}
+
+.mes-section--compact { padding: var(--mes-space-block, 16rpx); }
+.mes-section--no-padding { padding: 0; }
+.mes-section--warning { border-color: var(--mes-color-warning, #FF8F1F); background: var(--mes-color-warningLight, #FFF5E8); }
+.mes-section--error { border-color: var(--mes-color-error, #FF3141); background: var(--mes-color-errorLight, #FFF2F3); }
+
+.mes-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mes-space-block, 16rpx);
+  margin-bottom: var(--mes-space-block, 16rpx);
+}
+
+.mes-section__heading { min-width: 0; flex: 1; }
+.mes-section__title { color: var(--mes-color-text, #1A1A1A); font-size: var(--mes-font-title, 32rpx); font-weight: 600; line-height: 1.45; }
+.mes-section__subtitle { margin-top: 4rpx; color: var(--mes-color-textSecondary, #666666); font-size: var(--mes-font-caption, 24rpx); line-height: 1.5; }

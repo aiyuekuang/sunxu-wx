@@ -1,0 +1,11 @@
+<view class="mes-progress {{flexible ? 'mes-progress--flexible' : ''}}" aria-label="{{ariaLabel}}">
+  <t-progress
+    style="display:block;width:100%;min-width:0;"
+    theme="line"
+    percentage="{{value}}"
+    strokeWidth="{{strokeWidth}}"
+    label="{{false}}"
+    color="{{color || (tone === 'success' ? '#00B578' : tone === 'error' ? '#FF3141' : '#1677FF')}}"
+    trackColor="#E8EDF5"
+  />
+</view>

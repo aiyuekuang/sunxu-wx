@@ -1,0 +1,1 @@
+Component({ properties: { variant: { type: String, value: 'inline' }, backgroundColor: { type: String, value: '' }, borderTopColor: { type: String, value: '' }, bottomInsetBase: { type: Number, value: 8 }, includeSafeArea: { type: Boolean, value: true }, customStyle: { type: String, value: '' } } });

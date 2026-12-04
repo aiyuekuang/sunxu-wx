@@ -1,0 +1,1 @@
+<mes-badge label="{{label}}" variant="{{variant}}" color="{{color}}" bg="{{bg}}" size="{{size}}"></mes-badge>

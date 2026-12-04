@@ -1,0 +1,31 @@
+<mes-field label="{{label}}" required="{{required}}" error="{{error}}" hint="{{disabled && disabledReason ? disabledReason : ''}}" help="{{help}}" bind:help="forwardHelp" variant="{{compact ? 'compact' : 'default'}}">
+  <view class="app-date-field__pickers {{compact ? 'app-date-field--compact' : ''}}" aria-label="{{accessibilityLabel || label}}">
+    <picker wx:if="{{mode === 'time'}}" mode="time" value="{{value}}" start="{{start}}" end="{{end}}" disabled="{{disabled}}" bindchange="onChange">
+      <view class="app-date-field__control {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
+        <mes-app-icon wx:if="{{!compact}}" icon="time" size="36rpx" color="{{value ? '#666666' : '#999999'}}"/>
+        <text class="app-date-field__value {{value ? '' : 'is-placeholder'}}">{{displayValue || value || placeholder}}</text>
+        <mes-app-icon class="app-date-field__chevron" icon="chevron-forward" size="30rpx" color="#888888" aria-hidden="true" />
+      </view>
+    </picker>
+    <picker wx:elif="{{mode === 'datetime'}}" mode="date" value="{{dateValue}}" start="{{minimumDate || start}}" end="{{maximumDate || end}}" disabled="{{disabled}}" bindchange="onDateChange">
+      <view class="app-date-field__control {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
+        <mes-app-icon wx:if="{{!compact}}" icon="calendar" size="36rpx" color="{{value ? '#666666' : '#999999'}}"/>
+        <text class="app-date-field__value {{value ? '' : 'is-placeholder'}}">{{displayValue || dateValue || placeholder}}</text>
+      </view>
+    </picker>
+    <picker wx:if="{{mode === 'datetime'}}" mode="time" value="{{timeValue}}" disabled="{{disabled}}" bindchange="onTimeChange">
+      <view class="app-date-field__control app-date-field__time {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
+        <mes-app-icon wx:if="{{!compact}}" icon="time" size="36rpx" color="{{value ? '#666666' : '#999999'}}"/>
+        <text class="app-date-field__value {{value ? '' : 'is-placeholder'}}">{{value ? timeValue : '选择时间'}}</text>
+      </view>
+    </picker>
+    <picker wx:elif="{{mode !== 'time'}}" mode="date" value="{{value}}" start="{{minimumDate || start}}" end="{{maximumDate || end}}" disabled="{{disabled}}" bindchange="onChange">
+      <view class="app-date-field__control {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
+        <mes-app-icon wx:if="{{!compact}}" icon="calendar" size="36rpx" color="{{value ? '#666666' : '#999999'}}"/>
+        <text class="app-date-field__value {{value ? '' : 'is-placeholder'}}">{{displayValue || value || placeholder}}</text>
+        <mes-app-icon class="app-date-field__chevron" icon="chevron-forward" size="30rpx" color="#888888" aria-hidden="true" />
+      </view>
+    </picker>
+    <mes-icon-button wx:if="{{clearable && value && !disabled}}" class="app-date-field__clear" icon="close" iconSize="32rpx" size="compact" label="清除日期" bind:action="clear" />
+  </view>
+</mes-field>

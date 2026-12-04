@@ -1,0 +1,63 @@
+.metric-strip {
+  display: grid;
+  overflow: hidden;
+  border-radius: 18rpx;
+  background: var(--mes-color-surfaceSecondary, #F5F6F8);
+}
+
+.columns-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.columns-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.columns-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.metric-item {
+  min-width: 0;
+  padding: 20rpx 8rpx;
+  text-align: center;
+}
+
+.metric-value {
+  overflow: hidden;
+  color: var(--mes-color-text, #1A1A1A);
+  font-size: 1.2857rem;
+  font-weight: 700;
+  line-height: 1.6429rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metric-value.success {
+  color: #047857;
+}
+
+.metric-value.warning {
+  color: #d46b08;
+}
+
+.metric-value.danger {
+  color: #cf1322;
+}
+
+.metric-label {
+  margin-top: 6rpx;
+  color: var(--mes-color-textSecondary, #666666);
+  font-size: var(--mes-font-caption, 24rpx);
+  line-height: 1.1429rem;
+}
+
+.metric-hint {
+  margin-top: 4rpx;
+  overflow: hidden;
+  color: var(--mes-color-textMuted, #999999);
+  font-size: var(--mes-font-caption, 24rpx);
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

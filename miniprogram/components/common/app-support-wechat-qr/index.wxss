@@ -1,0 +1,1 @@
+.app-support-qr{display:flex;flex-direction:column;align-items:center;gap:8rpx;color:#666;font-size:23rpx}

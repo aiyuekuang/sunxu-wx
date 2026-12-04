@@ -1,0 +1,17 @@
+.notice {
+  margin-top: 14rpx;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  font-size: 0.9286rem;
+  line-height: 1.5;
+}
+
+.blocking {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.warning {
+  background: #fffbeb;
+  color: #92400e;
+}

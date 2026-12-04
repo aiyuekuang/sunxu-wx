@@ -1,0 +1,5 @@
+.app-detail-card__row { display: flex; min-height: 80rpx; align-items: center; justify-content: space-between; gap: 24rpx; border-bottom: 1rpx solid var(--mes-color-border, #ebebeb); }
+.app-detail-card__row--last { border-bottom: 0; }
+.app-detail-card__label { flex: 0 0 auto; color: var(--mes-color-textSecondary, #666); font-size: 28rpx; }
+.app-detail-card__value { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 8rpx; color: var(--mes-color-text, #1a1a1a); font-size: 28rpx; text-align: right; }
+.app-detail-card__chevron { color: var(--mes-color-textMuted, #999); font-size: 34rpx; }

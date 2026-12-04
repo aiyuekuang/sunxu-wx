@@ -1,0 +1,21 @@
+.mes-tabs__scroll {
+  width: 100%;
+  margin-bottom: var(--mes-space-block, 16rpx);
+  overflow: hidden;
+  --td-tab-item-active-color: var(--mes-color-textOnPrimary, #ffffff);
+  --td-tab-item-tag-active-bg: var(--mes-color-primary, #1677ff);
+  --td-tab-item-tag-bg: var(--mes-color-surfaceSecondary, #f5f6f8);
+  --td-tab-item-tag-height: 68rpx;
+  --td-tab-item-tag-border-radius: 999rpx;
+}
+
+.mes-tabs__scroll--full-bleed {
+  width: auto;
+  margin-right: 0;
+  margin-bottom: var(--mes-space-block, 16rpx);
+  margin-left: 0;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  background: transparent;
+  --td-tab-nav-bg-color: transparent;
+}

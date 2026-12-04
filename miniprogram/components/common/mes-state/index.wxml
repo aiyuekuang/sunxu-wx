@@ -1,0 +1,6 @@
+<view class="mes-state mes-state--{{kind}} mes-state--{{variant}}" role="{{kind === 'error' || kind === 'forbidden' ? 'alert' : 'status'}}">
+  <t-loading wx:if="{{kind === 'loading'}}" text="{{message}}" inheritColor="{{true}}" />
+  <t-empty wx:elif="{{kind === 'empty'}}" description="{{message}}" />
+  <view wx:else class="mes-state__message">{{message}}</view>
+  <t-button wx:if="{{actionText}}" class="mes-state__action" theme="primary" variant="base" block size="large" bindtap="onAction" loading="{{busy}}" disabled="{{busy}}">{{actionText}}</t-button>
+</view>

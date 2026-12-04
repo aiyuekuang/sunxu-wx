@@ -1,0 +1,6 @@
+<text
+  class="mes-app-icon__glyph"
+  style="font-size: {{size}}; color: {{color}};"
+  aria-label="{{ariaLabel}}"
+  aria-hidden="{{ariaHidden}}"
+>{{glyph}}</text>

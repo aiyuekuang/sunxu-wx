@@ -1,0 +1,37 @@
+<mes-icon-button
+  icon="filter"
+  iconSize="48rpx"
+  label="筛选日期"
+  hasPopup="dialog"
+  expanded="{{visible}}"
+  active="{{hasDate}}"
+  confirmDisabled="{{disabled}}"
+  resetDisabled="{{disabled}}"
+  bind:action="open"
+/>
+<mes-bottom-sheet
+  visible="{{visible}}"
+  title="日期筛选"
+  disabled="{{disabled}}"
+  show-footer
+  reset-text="清除日期"
+  confirm-text="应用"
+  bind:close="close"
+  bind:reset="clear"
+  bind:confirm="confirm"
+>
+  <view class="mes-date-range-filter__fields">
+    <view class="mes-date-range-filter__field">
+      <text class="mes-date-range-filter__label">开始日期</text>
+      <mes-picker mode="date" value="{{draftStartDate}}" end="{{draftEndDate}}" bind:change="changeStart">
+        <view class="mes-date-range-filter__value">{{draftStartDate || '选择开始日期'}}</view>
+      </mes-picker>
+    </view>
+    <view class="mes-date-range-filter__field">
+      <text class="mes-date-range-filter__label">结束日期</text>
+      <mes-picker mode="date" value="{{draftEndDate}}" start="{{draftStartDate}}" bind:change="changeEnd">
+        <view class="mes-date-range-filter__value">{{draftEndDate || '选择结束日期'}}</view>
+      </mes-picker>
+    </view>
+  </view>
+</mes-bottom-sheet>

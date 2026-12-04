@@ -1,0 +1,15 @@
+.mes-field { margin-bottom: var(--mes-space-block, 16rpx); }
+.mes-field--compact { margin-bottom: 0; }
+.mes-field--compact .mes-field__label-row { margin-bottom: 4rpx; }
+.mes-field--compact .mes-field__label { font-size: var(--mes-font-caption, 23rpx); }
+.mes-field__label-row { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; margin-bottom: 8rpx; }
+.mes-field__label { min-width: 0; color: var(--mes-color-textSecondary, #666666); font-size: var(--mes-font-label, 24rpx); line-height: 1.5; }
+.mes-field__label-actions { display: flex; align-items: center; gap: 8rpx; flex: none; }
+.mes-field__help { flex: none; width: 80rpx; height: 80rpx; min-height: 80rpx; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mes-color-textSecondary, #666666); }
+.mes-field__required { color: var(--mes-color-error, #FF3141); font-weight: 700; }
+.mes-field__hint { margin-top: 6rpx; color: var(--mes-color-textMuted, #999999); font-size: var(--mes-font-caption, 23rpx); line-height: 1.5; }
+.mes-field__error { margin-top: 6rpx; color: var(--mes-color-error, #FF3141); font-size: var(--mes-font-caption, 23rpx); line-height: 1.5; white-space: pre-wrap; }
+
+.mes-field--legacy { margin: 24rpx 0 0; }
+.mes-field--legacy.mes-field--first { margin-top: 0; }
+.mes-field--legacy .mes-field__label { margin-bottom: 10rpx; color: var(--mes-color-textSecondary, #666666); font-size: var(--mes-font-body, 28rpx); }

@@ -1,0 +1,14 @@
+.mes-progress {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.mes-progress--flexible {
+  width: 0;
+  flex: 1 1 0%;
+}
+
+.mes-progress .t-progress__thin {
+  border-radius: 999rpx;
+}

@@ -1,0 +1,2 @@
+.app-list-card--pressable { cursor: pointer; }
+.app-list-card--disabled { opacity: .56; }

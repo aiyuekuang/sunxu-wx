@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "t-fab": "tdesign-miniprogram/fab/fab",
+    "t-button": "tdesign-miniprogram/button/button",
+    "mes-app-icon": "../mes-app-icon/index"
+  }
+}

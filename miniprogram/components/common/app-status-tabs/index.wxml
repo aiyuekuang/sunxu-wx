@@ -1,0 +1,1 @@
+<mes-tabs items="{{displayItems}}" activeKey="{{activeKey}}" bind:change="forwardChange"></mes-tabs>

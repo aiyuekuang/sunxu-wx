@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "mes-picker": "../mes-picker/index",
+    "mes-icon-button": "../mes-icon-button/index",
+    "mes-bottom-sheet": "../mes-bottom-sheet/index"
+  }
+}

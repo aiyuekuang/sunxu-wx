@@ -1,0 +1,4 @@
+<view class="notice-list">
+  <view wx:for="{{blockings}}" wx:key="code" class="notice blocking">{{item.message}}</view>
+  <view wx:for="{{warnings}}" wx:key="code" class="notice warning">{{item.message}}</view>
+</view>

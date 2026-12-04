@@ -1,0 +1,1 @@
+Component({ properties: { value: { type: String, value: "" }, tone: { type: String, value: "primary" }, size: { type: String, value: "body" }, weight: { type: String, value: "regular" }, lines: { type: Number, value: 0 } } });

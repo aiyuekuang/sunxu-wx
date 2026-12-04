@@ -1,0 +1,1 @@
+<view wx:if="{{failed}}" class="app-error-boundary" role="alert"><mes-app-icon icon="error-circle" size="56rpx" color="#cf1322"/><text class="app-error-boundary__message">{{errorMessage}}</text><button bindtap="retry">{{retryText}}</button></view><view wx:else class="app-error-boundary__content"><slot/></view>

@@ -1,0 +1,1 @@
+<view class="app-support-qr" bindtap="onTap"><t-qrcode value="{{value}}" size="{{size}}" color="{{color}}" bg-color="{{bgColor}}" level="M"/><text>微信联系</text></view>

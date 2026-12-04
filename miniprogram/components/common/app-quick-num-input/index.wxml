@@ -1,0 +1,6 @@
+<view class="app-quick-num">
+  <view wx:if="{{label || hint}}" class="app-quick-num__label-row"><text wx:if="{{label}}" class="app-quick-num__label"><text wx:if="{{required}}" class="app-quick-num__required">* </text>{{label}}</text><text wx:if="{{hint}}" class="app-quick-num__hint">{{hint}}</text></view>
+  <view class="app-quick-num__control {{error ? 'is-error' : ''}}"><mes-icon-button class="app-quick-num__adjust" icon="minus" iconSize="32rpx" size="compact" disabled="{{disabled || value <= min}}" label="减少" bind:action="decrease"/><input type="{{integerOnly ? 'number' : 'digit'}}" value="{{value}}" placeholder="{{placeholder}}" disabled="{{disabled}}" bindinput="onInput"/><text wx:if="{{unit}}" class="app-quick-num__unit">{{unit}}</text><mes-icon-button class="app-quick-num__adjust" icon="add" iconSize="32rpx" size="compact" disabled="{{disabled || value >= max}}" label="增加" bind:action="increase"/></view>
+  <view wx:if="{{displayButtons.length}}" class="app-quick-num__quick"><button wx:for="{{displayButtons}}" wx:key="index" disabled="{{disabled || item.isDisabled}}" data-action="{{item.action}}" bindtap="chooseQuick">{{item.label}}</button></view>
+  <text wx:if="{{error}}" class="app-quick-num__error" role="alert">{{error}}</text>
+</view>

@@ -1,0 +1,1 @@
+.app-offline{display:flex;align-items:center;justify-content:center;gap:14rpx;padding:12rpx 20rpx;background:#fff5e8;color:#ad6800;font-size:23rpx}.app-offline button{min-height:48rpx;padding:0 12rpx;background:transparent;color:#1677ff;font-size:23rpx}

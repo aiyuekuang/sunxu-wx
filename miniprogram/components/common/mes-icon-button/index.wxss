@@ -1,0 +1,42 @@
+.mes-icon-button {
+  display: flex;
+  width: 96rpx;
+  height: 96rpx;
+  min-height: 96rpx;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mes-color-textSecondary, #666666);
+  line-height: 1;
+}
+
+.mes-icon-button--compact {
+  width: 80rpx;
+  height: 80rpx;
+  min-height: 80rpx;
+}
+
+.mes-icon-button--regular {
+  width: 96rpx;
+  height: 96rpx;
+  min-height: 96rpx;
+}
+
+.mes-icon-button::after {
+  border: 0;
+}
+
+.mes-icon-button--active {
+  background: transparent;
+  color: var(--mes-color-primary, #1677ff);
+}
+
+.mes-icon-button--disabled {
+  opacity: 0.45;
+}

@@ -1,0 +1,35 @@
+@import "./assets/icons/ionicons.wxss";
+
+page {
+  --mes-space-page: 24rpx;
+  --mes-space-section: 24rpx;
+  --mes-space-section-gap: 24rpx;
+  --mes-space-block: 16rpx;
+  --mes-space-control-gap: 16rpx;
+  --mes-control-height: 88rpx;
+  /* React Native theme uses dp; native mini-program maps those values to rpx. */
+  --mes-radius-control: 12rpx;
+  --mes-radius-card: 20rpx;
+  --mes-state-min-height: 96rpx;
+  --mes-font-body: 28rpx;
+  --mes-font-title: 32rpx;
+  --mes-font-label: 24rpx;
+  --mes-font-caption: 24rpx;
+  --mes-font-badge: 23rpx;
+  --mes-shadow-card: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  /* TDesign consumes these semantic aliases inside the MES adapters. */
+  --td-brand-color: var(--mes-color-primary, #1677FF);
+  --td-brand-color-light: var(--mes-color-primarySurface, #E8F3FF);
+  --td-brand-color-active: var(--mes-color-primary, #1677FF);
+  --td-warning-color: var(--mes-color-warning, #FF8F1F);
+  --td-error-color: var(--mes-color-error, #FF3141);
+  --td-success-color: var(--mes-color-success, #00B578);
+  --td-bg-color-page: var(--mes-color-background, #F5F6F8);
+  --td-bg-color-container: var(--mes-color-surface, #FFFFFF);
+  --td-bg-color-secondarycontainer: var(--mes-color-surfaceSecondary, #F5F6F8);
+  --td-component-border: var(--mes-color-border, #EBEBEB);
+  --td-text-color-primary: var(--mes-color-text, #1A1A1A);
+  --td-text-color-secondary: var(--mes-color-textSecondary, #666666);
+  --td-text-color-placeholder: var(--mes-color-textMuted, #999999);
+  --td-radius-default: var(--mes-radius-control, 12rpx);
+}

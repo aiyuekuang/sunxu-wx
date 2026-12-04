@@ -1,0 +1,1 @@
+<view wx:if="{{offline}}" class="app-offline" role="status"><text>网络连接已断开</text><button bindtap="onRetry">重试</button></view>

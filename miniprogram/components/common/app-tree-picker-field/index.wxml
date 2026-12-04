@@ -1,0 +1,25 @@
+<mes-field style="{{customStyle}}" label="{{label}}" required="{{required}}" error="{{error}}" hint="{{disabled && disabledReason ? disabledReason : ''}}">
+  <view class="app-tree-field__controls">
+    <button class="app-tree-field__control {{disabled ? 'is-disabled' : ''}}" disabled="{{disabled}}" bindtap="open" aria-label="{{label || '选择'}}">
+      <text class="{{resolvedLabel ? '' : 'is-placeholder'}}">{{resolvedLabel || placeholder}}</text>
+      <mes-app-icon class="app-tree-field__chevron" icon="chevron-forward" size="30rpx" color="#888888" aria-hidden="true" />
+    </button>
+    <mes-icon-button wx:if="{{clearable && (resolvedLabel || value) && !disabled}}" class="app-tree-field__clear" icon="close" iconSize="32rpx" size="compact" label="清除{{label}}" bind:action="clear" />
+  </view>
+  <app-drill-down-tree-picker
+    visible="{{visible}}"
+    title="{{title || label}}"
+    nodes="{{nodes}}"
+    data="{{data}}"
+    selectedId="{{selectedId || value}}"
+    allowSelectParent="{{allowSelectParent}}"
+    excludeId="{{excludeId}}"
+    loading="{{loading}}"
+    error="{{error}}"
+    bind:select="select"
+    bind:close="close"
+    bind:retry="retry"
+  >
+    <view slot="extra"><slot name="extra" /></view>
+  </app-drill-down-tree-picker>
+</mes-field>

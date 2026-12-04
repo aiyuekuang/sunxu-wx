@@ -1,0 +1,1 @@
+Component({ properties: { loading: { type: Boolean, value: true }, rows: { type: Array, value: [{type:"text",width:"100%"},{type:"text",width:"82%"},{type:"text",width:"64%"}] }, animation: { type: String, value: "gradient" } } });

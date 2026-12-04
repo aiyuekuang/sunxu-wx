@@ -1,0 +1,20 @@
+.mes-badge {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44rpx;
+  padding: 0 14rpx;
+  color: var(--mes-color-primary, #1677FF);
+  background: var(--mes-color-primarySurface, #E8F3FF);
+  border-radius: 999rpx;
+  font-size: var(--mes-font-badge, 23rpx);
+  font-weight: 600;
+  line-height: 44rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mes-badge--success { color: var(--mes-color-success, #00B578); background: var(--mes-color-successLight, #E8FFF5); }
+.mes-badge--warning { color: var(--mes-color-warning, #FF8F1F); background: var(--mes-color-warningLight, #FFF5E8); }
+.mes-badge--error,
+.mes-badge--danger { color: var(--mes-color-error, #FF3141); background: var(--mes-color-errorLight, #FFF2F3); }
+.mes-badge--muted { color: var(--mes-color-textMuted, #999999); background: var(--mes-color-surfaceSecondary, #F5F6F8); }

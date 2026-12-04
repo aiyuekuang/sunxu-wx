@@ -1,0 +1,15 @@
+.mes-action-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mes-space-control-gap, 16rpx);
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24rpx 0 var(--mes-action-bar-bottom-padding, calc(8rpx + env(safe-area-inset-bottom)));
+  background: var(--mes-action-bar-background, var(--mes-color-surface, #ffffff));
+  border-top: 1rpx solid var(--mes-action-bar-border, var(--mes-color-border, #ebebeb));
+}
+
+.mes-action-bar--inline { position: static; gap: 12rpx; padding: 0; background: transparent; border: 0; }
+.mes-action-bar--fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; box-sizing: border-box; padding: 20rpx 24rpx var(--mes-action-bar-bottom-padding, calc(8rpx + env(safe-area-inset-bottom))); border-top: 1rpx solid var(--mes-action-bar-border, var(--mes-color-border, #ebebeb)); background: var(--mes-action-bar-background, var(--mes-color-surface, #ffffff)); }

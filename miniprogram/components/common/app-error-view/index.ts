@@ -1,0 +1,1 @@
+Component({ properties: { title: { type: String, value: '' }, message: { type: String, value: '' }, retryText: { type: String, value: '' }, }, methods: { forwardAction(event: unknown) { this.triggerEvent("action", (event as { detail?: unknown })?.detail); } } });

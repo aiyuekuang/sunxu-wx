@@ -1,0 +1,4 @@
+<mes-bottom-sheet visible="{{visible}}" title="{{title}}" subtitle="{{subtitle}}" height="{{resolvedHeight}}" maxHeight="{{resolvedMaxHeight}}" showFooter="{{!!confirmText && !hasCustomFooter}}" showReset="{{false}}" cancelText="{{cancelText}}" confirmText="{{confirmText}}" confirmDisabled="{{disabled}}" confirmDisabledHint="{{confirmDisabledHint}}" confirmColor="{{confirmButtonColor}}" closeDisabled="{{closeDisabled}}" hasCustomFooter="{{hasCustomFooter}}" busy="{{loading}}" bind:close="forwardClose" bind:dismiss="forwardDismiss" bind:confirm="forwardConfirm">
+  <slot />
+  <view wx:if="{{hasCustomFooter}}" slot="footer"><slot name="footer" /></view>
+</mes-bottom-sheet>

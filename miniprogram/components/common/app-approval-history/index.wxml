@@ -1,0 +1,14 @@
+<view class="app-approval-history">
+  <view wx:if="{{loading}}" class="app-approval-history__state">加载审批记录…</view>
+  <view wx:elif="{{!records.length}}" class="app-approval-history__state">暂无审批记录</view>
+  <block wx:else>
+    <view wx:for="{{records}}" wx:key="id" class="app-approval-history__row" data-id="{{item.id}}" bindtap="onSelect">
+      <view class="app-approval-history__dot"></view>
+      <view class="app-approval-history__content">
+        <view class="app-approval-history__head"><text>{{item.actionLabel || item.action}}</text><text class="app-approval-history__time">{{item.createdAt}}</text></view>
+        <text wx:if="{{item.actorName}}" class="app-approval-history__actor">{{item.actorName}}</text>
+        <text wx:if="{{item.comment}}" class="app-approval-history__comment">{{item.comment}}</text>
+      </view>
+    </view>
+  </block>
+</view>

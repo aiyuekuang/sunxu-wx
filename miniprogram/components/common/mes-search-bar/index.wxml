@@ -1,0 +1,20 @@
+<view class="mes-search-bar {{inline ? 'mes-search-bar--inline' : ''}} {{appearance === 'pill' ? 'mes-search-bar--pill' : ''}}" aria-role="search" aria-label="{{ariaLabel}}">
+  <t-search
+    style="box-sizing:border-box;width:100%;min-width:0;flex:1 1 0%;"
+    value="{{currentValue}}"
+    placeholder="{{placeholder}}"
+    action="{{!showAction || mode === 'instant' ? '' : loading ? '搜索中' : buttonText}}"
+    shape="{{appearance === 'pill' ? 'round' : 'square'}}"
+    clearable="{{true}}"
+    clear-trigger="focus"
+    disabled="{{disabled || loading}}"
+    t-class="mes-search-control"
+    t-class-input-container="mes-search-control__input"
+    t-class-input="mes-search-control__keyword"
+    t-class-action="mes-search-control__action"
+    bindchange="onInput"
+    bindsubmit="onConfirm"
+    bind:action-click="onSearch"
+    bindclear="onClear"
+  />
+</view>

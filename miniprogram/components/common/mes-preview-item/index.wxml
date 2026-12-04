@@ -1,0 +1,11 @@
+<view class="preview-item {{first ? 'first-item' : ''}}" bindtap="handleTap">
+  <view class="preview-main">
+    <view class="preview-title">{{title}}</view>
+    <view wx:if="{{description}}" class="preview-desc">{{description}}</view>
+    <view wx:if="{{meta}}" class="preview-meta">{{meta}}</view>
+  </view>
+  <view wx:if="{{statusLabel || sideLabel}}" class="preview-side">
+    <mes-badge wx:if="{{statusLabel}}" label="{{statusLabel}}" tone="{{statusTone}}" />
+    <view wx:if="{{sideLabel}}" class="preview-status">{{sideLabel}}</view>
+  </view>
+</view>

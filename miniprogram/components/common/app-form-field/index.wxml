@@ -1,0 +1,9 @@
+<mes-field label="{{label}}" required="{{required}}" hint="{{hint}}" help="{{help}}" error="{{error}}" variant="{{variant}}" bind:help="forwardHelp">
+  <view slot="labelExtra" class="app-form-field__extras">
+    <slot name="right" />
+  </view>
+  <view class="app-form-field__input">
+    <slot />
+    <mes-icon-button wx:if="{{secureToggle && secureTextEntry}}" class="app-form-field__secure" icon="{{secureState ? 'browse-off' : 'browse'}}" iconSize="36rpx" size="compact" label="{{secureState ? '显示密码' : '隐藏密码'}}" bind:action="toggleSecure" />
+  </view>
+</mes-field>

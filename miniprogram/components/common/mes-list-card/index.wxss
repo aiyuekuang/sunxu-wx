@@ -1,0 +1,15 @@
+.mes-list-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  overflow-wrap: anywhere;
+  background: var(--mes-color-surface, #ffffff);
+  border: 1rpx solid var(--mes-color-border, #ebebeb);
+  border-radius: var(--mes-radius-card, 20rpx);
+  box-shadow: var(--mes-shadow-card, 0 2rpx 12rpx rgba(0, 0, 0, 0.04));
+}
+
+.mes-list-card--compact { padding: 16rpx; }
+.mes-list-card--no-padding { padding: 0; }

@@ -1,0 +1,1 @@
+<view class="app-chip-select"><view class="app-chip-select__chips"><button wx:for="{{visibleOptions}}" wx:key="value" class="app-chip-select__chip {{item.selected ? 'is-selected' : ''}}" data-value="{{item.value || item.id}}" disabled="{{disabled}}" bindtap="select">{{item.label || item.name}}</button></view></view>

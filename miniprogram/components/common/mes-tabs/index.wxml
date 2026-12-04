@@ -1,0 +1,5 @@
+<view class="mes-tabs__scroll {{fullBleed ? 'mes-tabs__scroll--full-bleed' : ''}}">
+  <t-tabs value="{{activeKey}}" theme="tag" showBottomLine="{{false}}" spaceEvenly="{{false}}" bindchange="onSelect">
+    <t-tab-panel wx:for="{{items}}" wx:key="key" label="{{item.label}}" value="{{item.key}}" />
+  </t-tabs>
+</view>

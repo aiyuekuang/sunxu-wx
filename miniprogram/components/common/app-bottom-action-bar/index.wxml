@@ -1,0 +1,1 @@
+<mes-action-bar variant="{{variant}}" backgroundColor="{{backgroundColor}}" borderTopColor="{{borderTopColor}}" bottomInsetBase="{{bottomInsetBase}}" includeSafeArea="{{includeSafeArea}}" customStyle="{{customStyle}}"><slot /></mes-action-bar>

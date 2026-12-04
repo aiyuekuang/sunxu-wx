@@ -1,0 +1,1 @@
+<view class="app-scan-input"><input value="{{value}}" placeholder="{{placeholder}}" disabled="{{disabled}}" confirm-type="search" bindinput="onInput" bindconfirm="onConfirm"/><mes-icon-button class="app-scan-input__scan" icon="scan" iconSize="42rpx" label="{{scanLabel}}" disabled="{{disabled}}" bind:action="scan"/></view>
