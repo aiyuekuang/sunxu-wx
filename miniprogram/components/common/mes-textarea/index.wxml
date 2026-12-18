@@ -1,0 +1,1 @@
+<textarea class="native-textarea custom-class" value="{{value}}" placeholder="{{placeholder}}" disabled="{{disabled}}" maxlength="{{maxlength}}" catch:input="onInput" />

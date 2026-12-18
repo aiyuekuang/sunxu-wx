@@ -13,7 +13,7 @@
       </view>
       <mes-icon-button icon="close" iconSize="40rpx" label="关闭{{title}}" disabled="{{closeDisabled}}" bind:action="onClose" />
     </view>
-    <scroll-view scroll-y class="mes-bottom-sheet__body"><slot /></scroll-view>
+    <scroll-view scroll-y class="mes-bottom-sheet__body {{height === 'auto' ? 'mes-bottom-sheet__body--dynamic' : ''}}"><slot /></scroll-view>
     <view wx:if="{{hasCustomFooter}}" class="mes-bottom-sheet__footer mes-bottom-sheet__footer--custom"><slot name="footer" /></view>
     <view wx:elif="{{showFooter}}" class="mes-bottom-sheet__footer">
       <t-button

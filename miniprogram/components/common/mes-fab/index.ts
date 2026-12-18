@@ -3,6 +3,7 @@ import { hasHostPermission } from "../../../host";
 Component({
   properties: {
     label: { type: String, value: "新增" },
+    bottomOffset: { type: String, value: "28px" },
     permission: { type: String, value: "" },
     visible: { type: Boolean, value: true },
   },

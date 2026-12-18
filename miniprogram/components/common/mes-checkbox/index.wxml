@@ -1,0 +1,9 @@
+<t-checkbox
+  t-class="{{controlClass}}" t-class-icon="{{iconClass}}" t-class-label="{{labelClass}}"
+  value="{{value}}" label="{{label}}" checked="{{checked}}" disabled="{{disabled}}"
+  block="{{block}}" borderless="{{borderless}}" icon="{{customIcon ? 'slot' : icon}}"
+  bind:change="forwardChange"
+>
+  <view wx:if="{{customIcon}}" slot="icon"><slot name="icon" /></view>
+  <slot />
+</t-checkbox>

@@ -1,0 +1,1 @@
+<switch class="native-switch custom-class" checked="{{checked}}" disabled="{{disabled}}" aria-label="{{ariaLabel}}" catch:change="onChange" />

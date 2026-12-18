@@ -89,3 +89,10 @@
 | [`mes-section-header`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-section-header) | `mes-badge` | 宿主能力适配 |
 | [`mes-state`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-state) | `t-button`, `t-empty`, `t-loading` | 保留原契约 |
 | [`mes-tabs`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-tabs) | `t-tabs`, `t-tab-panel` | 保留原契约 |
+
+## 文字按钮、复选框和内容行
+
+- `mes-button` 提供受控的主题、样式、尺寸、禁用和加载状态，点击触发 `tap`，支持默认插槽。
+- `mes-checkbox` 提供 checked、disabled、label、value 和自定义图标插槽，`change` 返回选中状态。
+- `mes-cell` 展示 title、note 和 description、note、right-icon 插槽，点击触发 `click`。
+- `app-fab` 的 `bottomOffset` 设置安全区之上的偏移，默认 28px。

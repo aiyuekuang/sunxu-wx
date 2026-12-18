@@ -1,0 +1,6 @@
+<t-cell title="{{title}}" note="{{note}}" bordered="{{bordered}}" hover="{{hover}}"
+  aria-role="{{ariaRole}}" aria-label="{{ariaLabel}}" bind:click="forwardClick">
+  <view slot="description"><slot name="description" /></view>
+  <view slot="note"><slot name="note" /></view>
+  <view slot="right-icon"><slot name="right-icon" /></view>
+</t-cell>

@@ -35,6 +35,11 @@
   flex: 1 1 auto;
 }
 
+.mes-bottom-sheet__body--dynamic {
+  height: auto;
+  flex: 0 1 auto;
+}
+
 .mes-bottom-sheet__footer {
   display: flex;
   flex: 0 0 auto;

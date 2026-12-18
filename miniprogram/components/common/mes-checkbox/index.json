@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "multipleSlots": true,
+  "usingComponents": {
+    "t-checkbox": "tdesign-miniprogram/checkbox/checkbox"
+  }
+}

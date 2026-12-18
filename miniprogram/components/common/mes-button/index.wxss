@@ -1,0 +1,5 @@
+.mes-button { min-width: 0; }
+.mes-button__native { box-sizing: border-box; min-height: 88rpx; }
+.mes-button--default { --td-button-default-color: var(--mes-color-text, #1A1A1A); --td-button-default-bg-color: var(--mes-color-surfaceSecondary, #F5F6F8); --td-button-default-border-color: var(--mes-color-border, #EBEBEB); }
+.mes-button--primary { --td-button-primary-color: #FFFFFF; --td-button-primary-bg-color: var(--mes-color-primary, #1677FF); --td-button-primary-border-color: var(--mes-color-primary, #1677FF); }
+.mes-button--active { font-weight: 600; }

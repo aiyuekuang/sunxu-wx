@@ -1,6 +1,6 @@
 <t-fab
   wx:if="{{canShow}}"
-  style="right: 20px; bottom: calc(env(safe-area-inset-bottom) + 28px); z-index: 10;"
+  style="right: 20px; bottom: calc(env(safe-area-inset-bottom) + {{bottomOffset}}); z-index: 10;"
 >
   <t-button
     theme="primary"
