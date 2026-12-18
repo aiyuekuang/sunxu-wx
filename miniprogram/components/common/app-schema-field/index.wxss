@@ -1,0 +1,2 @@
+.schema-field__picker { min-height: 80rpx; display: flex; align-items: center; padding: 0 20rpx; border: 1rpx solid var(--mes-color-border, #dedede); border-radius: 12rpx; overflow-wrap: anywhere; }
+.schema-field__placeholder { color: var(--mes-color-textMuted, #888); }

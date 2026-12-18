@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mes-search-bar": "../mes-search-bar/index",
+    "mes-icon-button": "../mes-icon-button/index",
+    "app-filter-action-button": "../app-filter-action-button/index",
+    "mes-filter-bar": "../mes-filter-bar/index",
+    "app-list-sort-sheet": "../app-list-sort-sheet/index"
+  }
+}

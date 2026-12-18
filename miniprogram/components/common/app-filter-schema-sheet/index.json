@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mes-bottom-sheet": "../mes-bottom-sheet/index",
+    "app-schema-field": "../app-schema-field/index"
+  }
+}

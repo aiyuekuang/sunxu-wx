@@ -1,0 +1,4 @@
+.list-toolbar { display: block; min-width: 0; }
+.list-toolbar__actions { display: flex; align-items: center; gap: 12rpx; min-height: 96rpx; }
+.list-toolbar__search, .list-toolbar__spacer { flex: 1 1 0%; min-width: 0; }
+.list-toolbar__search { display: flex; width: 0; }

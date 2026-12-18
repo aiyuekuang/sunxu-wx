@@ -1,6 +1,6 @@
 {
   "name": "sunxu-wx",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sunxu native WeChat Mini Program components",
   "license": "UNLICENSED",
   "repository": {
@@ -12,12 +12,15 @@
   "miniprogram": "miniprogram_dist",
   "files": [
     "miniprogram_dist",
-    "docs/component-catalog.md"
+    "docs/component-catalog.md",
+    "docs/ui-schema.md",
+    "examples/ui-schema.mjs"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "check:schema": "npm run build && node scripts/check-ui-schema.mjs"
   },
   "dependencies": {
     "tdesign-miniprogram": "1.16.0"

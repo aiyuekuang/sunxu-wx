@@ -1,0 +1,10 @@
+<mes-bottom-sheet visible="{{visible && !suspended}}" title="{{title}}" showFooter="{{true}}"
+  resetText="重置条件" confirmText="应用筛选" confirmDisabled="{{disabled}}" resetDisabled="{{disabled}}"
+  bind:close="close" bind:reset="reset" bind:confirm="apply">
+  <view class="schema-sheet">
+    <app-schema-field wx:for="{{items}}" wx:key="key" class="schema-sheet__field"
+      field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
+      disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+    <text wx:if="{{error}}" class="schema-sheet__error" aria-role="alert">{{error}}</text>
+  </view>
+</mes-bottom-sheet>

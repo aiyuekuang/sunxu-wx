@@ -1,0 +1,58 @@
+import type { SchemaField, SchemaValue } from '../UiSchema';
+
+Component({
+  properties: {
+    field: { type: Object, value: {} },
+    value: { type: null, value: null },
+    displayLabel: { type: String, value: '' },
+    error: { type: String, value: '' },
+    disabled: { type: Boolean, value: false },
+  },
+  data: {
+    options: [] as Array<{ label: string; value: string }>,
+    optionIndex: 0,
+    textValue: '',
+    selectedLabel: '',
+  },
+  observers: {
+    'field,value,displayLabel'() { this.refresh(); },
+  },
+  lifetimes: { attached() { this.refresh(); } },
+  methods: {
+    refresh() {
+      const field = this.properties.field as SchemaField;
+      const value = this.properties.value as SchemaValue;
+      const options = field.type === 'option'
+        ? [{ label: field.placeholder || '请选择', value: '' }, ...field.options]
+        : [];
+      const optionIndex = Math.max(0, options.findIndex(option => option.value === value));
+      this.setData({
+        options, optionIndex,
+        textValue: value === null || value === undefined ? '' : String(value),
+        selectedLabel: String(this.properties.displayLabel || options[optionIndex]?.label || ''),
+      });
+    },
+    emitValue(value: SchemaValue) {
+      const field = this.properties.field as SchemaField;
+      if (!this.properties.disabled && !field.disabled) this.triggerEvent('change', { key: field.key, value });
+    },
+    onInput(event: { detail?: { value?: string } }) {
+      this.emitValue(String(event.detail?.value ?? ''));
+    },
+    onOption(event: { detail?: { value?: number | string } }) {
+      const option = this.data.options[Number(event.detail?.value)];
+      if (option) this.emitValue(option.value);
+    },
+    onBoolean(event: { detail?: { value?: boolean } }) {
+      this.emitValue(Boolean(event.detail?.value));
+    },
+    onDate(event: { detail?: { value?: string } }) {
+      this.emitValue(String(event.detail?.value || ''));
+    },
+    openEntity() {
+      const field = this.properties.field as SchemaField;
+      if (!this.properties.disabled && !field.disabled) this.triggerEvent('entityopen', { key: field.key });
+    },
+    clearEntity() { this.emitValue(''); },
+  },
+});

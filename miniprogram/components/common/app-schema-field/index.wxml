@@ -1,0 +1,15 @@
+<app-form-field label="{{field.label}}" required="{{field.required}}" hint="{{field.hint}}" error="{{error}}">
+  <mes-input wx:if="{{field.type === 'text' || field.type === 'number'}}"
+    type="{{field.type === 'number' ? 'digit' : 'text'}}" value="{{textValue}}"
+    placeholder="{{field.placeholder}}" disabled="{{disabled || field.disabled}}" ariaLabel="{{field.label}}" bind:input="onInput" />
+  <mes-picker wx:elif="{{field.type === 'option'}}" range="{{options}}" rangeKey="label" value="{{optionIndex}}"
+    disabled="{{disabled || field.disabled}}" bind:change="onOption">
+    <view class="schema-field__picker {{optionIndex ? '' : 'schema-field__placeholder'}}">{{selectedLabel}}</view>
+  </mes-picker>
+  <app-date-picker-field wx:elif="{{field.type === 'date'}}" label="" value="{{textValue}}"
+    placeholder="{{field.placeholder || '请选择日期'}}" disabled="{{disabled || field.disabled}}" bind:change="onDate" />
+  <mes-switch wx:elif="{{field.type === 'boolean'}}" checked="{{value === true}}" ariaLabel="{{field.label}}"
+    disabled="{{disabled || field.disabled}}" bind:change="onBoolean" />
+  <app-entity-picker-field wx:elif="{{field.type === 'entity'}}" label=""
+    value="{{displayLabel}}" placeholder="{{field.placeholder || '请选择'}}" clearable="{{true}}" disabled="{{disabled || field.disabled}}" bind:choose="openEntity" bind:clear="clearEntity" />
+</app-form-field>

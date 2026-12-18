@@ -1,0 +1,3 @@
+.schema-sheet { display: flex; flex-direction: column; gap: 20rpx; padding: 8rpx 0 20rpx; }
+.schema-sheet__field { display: block; min-width: 0; }
+.schema-sheet__error { color: var(--mes-color-error, #d9363e); font-size: 24rpx; }

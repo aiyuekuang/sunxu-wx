@@ -34,6 +34,8 @@ npm install --save-exact sunxu-wx@0.1.0
 
 此路径假设 `app.wxss` 和 `miniprogram_npm` 同级。组件保留 `--mes-*` CSS 变量，可由宿主统一覆盖。自定义上传构建需要复制包的 `miniprogram_dist/`，解析 `usingComponents` 中的包名，并带上相应 TDesign 依赖。
 
+列表筛选、排序和表单可使用 [Schema 组件规范](docs/ui-schema.md)。
+
 ## 宿主能力
 
 搜索、Tab、列表卡片等组件可直接注册。项目相关能力由宿主传入。

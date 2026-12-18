@@ -34,6 +34,7 @@
 | [`app-filter-action-button`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-filter-action-button) | `mes-icon-button` | 保留原契约 |
 | [`app-filter-bar`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-filter-bar) | `mes-filter-bar` | 保留原契约 |
 | [`app-filter-quick-control`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-filter-quick-control) | `mes-app-icon` | 保留原契约 |
+| [`app-filter-schema-sheet`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-filter-schema-sheet) | mes-bottom-sheet, app-schema-field | Schema 组件 |
 | [`app-form-field`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-form-field) | `mes-field`, `mes-icon-button` | 保留原契约 |
 | [`app-form-label`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-form-label) | `mes-field` | 保留原契约 |
 | [`app-form-page`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-form-page) | `app-page-header`, `mes-state` | 保留原契约 |
@@ -41,6 +42,7 @@
 | [`app-image-preview-modal`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-image-preview-modal) | 微信原生 | 保留原契约 |
 | [`app-list-card`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-list-card) | `mes-list-card` | 保留原契约 |
 | [`app-list-sort-sheet`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-list-sort-sheet) | `mes-bottom-sheet`, `mes-app-icon` | 保留原契约 |
+| [`app-list-toolbar`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-list-toolbar) | mes-search-bar, mes-icon-button, app-filter-action-button, mes-filter-bar, app-list-sort-sheet | Schema 组件 |
 | [`app-loading-view`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-loading-view) | `mes-state` | 保留原契约 |
 | [`app-material-picker-field`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-material-picker-field) | `app-entity-picker-field` | 保留原契约 |
 | [`app-multi-entity-picker-field`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-multi-entity-picker-field) | `mes-icon-button`, `mes-app-icon` | 保留原契约 |
@@ -56,6 +58,8 @@
 | [`app-progress-bar`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-progress-bar) | `mes-progress` | 保留原契约 |
 | [`app-quick-num-input`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-quick-num-input) | `mes-icon-button` | 保留原契约 |
 | [`app-scan-input`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-scan-input) | `mes-icon-button` | 保留原契约 |
+| [`app-schema-field`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-schema-field) | app-form-field, mes-input, mes-picker, mes-switch, app-date-picker-field, app-entity-picker-field | Schema 组件 |
+| [`app-schema-form`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-schema-form) | app-schema-field | Schema 组件 |
 | [`app-search-bar`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-search-bar) | `mes-search-bar` | 保留原契约 |
 | [`app-send-action-sheet`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-send-action-sheet) | `mes-bottom-sheet`, `mes-app-icon` | 保留原契约 |
 | [`app-skeleton`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-skeleton) | `t-skeleton` | 保留原契约 |

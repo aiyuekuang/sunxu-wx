@@ -15,3 +15,8 @@ export type {
 } from "./components/common/FilterBar";
 export type { PickerOption } from "./components/common/PickerField";
 export type { TabItem } from "./components/common/StatusTabs";
+export type {
+  SchemaValue, SchemaValues, SortDirection, SchemaSortValue, SchemaSortOption,
+  SchemaField, SchemaFilter, ListToolbarSchema, SchemaFormSection, FormSchema,
+} from "./components/common/UiSchema";
+export { validateListToolbarSchema, validateFormSchema } from "./components/common/UiSchema";

@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "app-form-field": "../app-form-field/index",
+    "mes-input": "../mes-input/index",
+    "mes-picker": "../mes-picker/index",
+    "mes-switch": "../mes-switch/index",
+    "app-date-picker-field": "../app-date-picker-field/index",
+    "app-entity-picker-field": "../app-entity-picker-field/index"
+  }
+}
