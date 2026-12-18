@@ -17,6 +17,7 @@ export const listSchema = {
 export const formSchema = {
   sections: [{ key: 'base', title: '基本信息', fields: [
     { key: 'name', label: '名称', type: 'text', required: true },
+    { key: 'password', label: '密码', type: 'password', confirmType: 'done' },
     { key: 'quantity', label: '数量', type: 'number' },
     { key: 'owner', label: '负责人', type: 'entity' },
     { key: 'enabled', label: '启用', type: 'boolean' },

@@ -3,6 +3,6 @@
     <text wx:if="{{section.title}}" class="schema-form__title">{{section.title}}</text>
     <app-schema-field wx:for="{{section.fields}}" wx:key="key" class="schema-form__field"
       field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
-      disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+      disabled="{{disabled}}" focused="{{focusedKey === item.key}}" bind:focus="fieldFocus" bind:change="fieldChange" bind:confirm="fieldConfirm" bind:blur="fieldBlur" bind:entityopen="entityOpen" />
   </view>
 </view>

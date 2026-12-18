@@ -24,14 +24,14 @@
 
 ## 表单
 
-`FormSchema` 包含 sections，每组包含 fields。支持 text、number、date、boolean、option、entity、date_range。字段可配置 required、disabled、placeholder 和 hint。数字输入可能暂时返回字符串，宿主负责最终转换与校验。日期使用本地日期字符串。日期范围展开为起止键。
+`FormSchema` 包含 sections，每组包含 fields。支持 text、password、number、date、boolean、option、entity、date_range。password 使用 mes-input 的 secureToggle，默认隐藏并提供显隐图标，不负责保存密码。text 和 password 可配置 confirmType、cursorSpacing。字段可配置 required、disabled、placeholder 和 hint。数字输入可能暂时返回字符串，宿主负责最终转换与校验。日期使用本地日期字符串。日期范围展开为起止键。
 
 ```xml
 <app-schema-form sections="{{formSchema.sections}}" values="{{values}}" labels="{{entityLabels}}"
   errors="{{fieldErrors}}" disabled="{{busy}}" bind:fieldchange="onField" bind:entityopen="onEntity" />
 ```
 
-字段事件与高级筛选一致。errors 按字段键提供错误文案。组件不自动执行必填校验或发起网络请求。复杂业务字段可继续使用现有控件并由页面组合。
+字段变化和实体选择事件与高级筛选一致。输入字段可通过 focusedKey 控制焦点，fieldfocus、fieldconfirm 和 fieldblur 返回 { key }。宿主可用 fieldfocus 和 fieldblur 同步 focusedKey。errors 按字段键提供错误文案。组件不自动执行必填校验或发起网络请求。复杂业务字段可继续使用现有控件并由页面组合。
 
 ## 检查
 
