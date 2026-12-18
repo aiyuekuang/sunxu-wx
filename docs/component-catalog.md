@@ -100,3 +100,9 @@
 - `mes-checkbox` 提供 checked、disabled、label、value 和自定义图标插槽，`change` 返回选中状态。
 - `mes-cell` 展示 title、note 和 description、note、right-icon 插槽，点击触发 `click`。
 - `app-fab` 的 `bottomOffset` 设置安全区之上的偏移，默认 28px。
+
+## 加载状态
+
+`app-skeleton` 使用 `preset="text|card|chart|list"` 选择结构；传入非空 `rows` 可覆盖预设。默认使用渐变动画，`animation="none"` 可关闭动画。通过 `loading` 切换到默认插槽，`label` 为辅助技术提供加载名称。
+
+`mes-state kind="loading"` 在所属区域水平和垂直居中，适用于无法预先确定内容结构的短时等待。首次加载且已知结构时使用骨架屏。

@@ -1,1 +1,6 @@
-
+.app-skeleton {
+  width: 100%;
+  min-width: 0;
+  --td-skeleton-row-spacing: var(--mes-space-block, 16rpx);
+  --td-skeleton-bg-color: var(--mes-color-surfaceSecondary, #edf2f5);
+}

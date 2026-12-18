@@ -1,1 +1,4 @@
-<t-skeleton loading="{{loading}}" rowCol="{{rows}}" animation="{{animation}}"><slot/></t-skeleton>
+<view wx:if="{{loading}}" class="app-skeleton" aria-role="status" aria-label="{{label}}">
+  <t-skeleton loading="{{true}}" rowCol="{{effectiveRows}}" animation="{{animation}}" aria-hidden="true" />
+</view>
+<slot wx:else />
