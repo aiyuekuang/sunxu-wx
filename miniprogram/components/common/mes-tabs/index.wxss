@@ -27,7 +27,7 @@
   --td-tab-item-active-color: var(--mes-color-primary, #1677ff);
   --td-tab-item-color: var(--mes-color-textSecondary, #666666);
   --td-tab-item-disabled-color: var(--mes-color-textMuted, #999999);
-  --td-tab-item-height: 88rpx;
+  --td-tab-item-height: 44px;
   --td-tab-track-color: var(--mes-color-primary, #1677ff);
   --td-tab-track-width: 32rpx;
   --td-tab-track-thickness: 6rpx;
