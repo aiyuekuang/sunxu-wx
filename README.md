@@ -24,7 +24,7 @@ npm install --save-exact sunxu-wx@0.1.0
 <mes-tabs items="{{tabs}}" active-key="{{activeKey}}" bind:change="onTabChange" />
 ```
 
-`tabs` 接收 `{ key, label }[]`，`activeKey` 由宿主控制，`change` 事件的 `detail.key` 是选中的键。见[组件目录](docs/component-catalog.md)。
+`tabs` 接收 `{ key, label }[]`，`activeKey` 由宿主控制，`change` 事件的 `detail.key` 是选中的键。默认使用标签样式。需要等宽下划线切换时传入 `variant="line"`，加载期间可传入 `disabled`。单项也可通过 `disabled` 禁用。见[组件目录](docs/component-catalog.md)。
 
 在宿主的 `app.wxss` 中导入主题，即可加载组件尺寸、字体变量、TDesign 主题别名和 Ionicons 字体。
 

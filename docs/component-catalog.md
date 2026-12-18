@@ -106,3 +106,8 @@
 `app-skeleton` 使用 `preset="text|card|chart|list"` 选择结构；传入非空 `rows` 可覆盖预设。默认使用渐变动画，`animation="none"` 可关闭动画。通过 `loading` 切换到默认插槽，`label` 为辅助技术提供加载名称。
 
 `mes-state kind="loading"` 在所属区域水平和垂直居中，适用于无法预先确定内容结构的短时等待。首次加载且已知结构时使用骨架屏。
+
+
+## 标签切换
+
+`mes-tabs` 使用 `items: { key, label, disabled? }[]` 和受控 `activeKey`，通过 `change` 返回 `{ key }`。默认 `variant="tag"` 保持标签样式。需要等宽的下划线导航时使用 `variant="line"`，选中项通过文字和下划线标识。全组可通过 `disabled` 禁用，禁用项不触发变更。组件不负责请求或业务状态。

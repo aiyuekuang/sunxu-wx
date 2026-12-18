@@ -19,3 +19,17 @@
   background: transparent;
   --td-tab-nav-bg-color: transparent;
 }
+
+.mes-tabs__scroll--line {
+  margin-bottom: 0;
+  --td-tab-font: 500 calc(28rpx * var(--mes-font-scale, 1)) / 1.4 sans-serif;
+  --td-tab-nav-bg-color: transparent;
+  --td-tab-item-active-color: var(--mes-color-primary, #1677ff);
+  --td-tab-item-color: var(--mes-color-textSecondary, #666666);
+  --td-tab-item-disabled-color: var(--mes-color-textMuted, #999999);
+  --td-tab-item-height: 88rpx;
+  --td-tab-track-color: var(--mes-color-primary, #1677ff);
+  --td-tab-track-width: 32rpx;
+  --td-tab-track-thickness: 6rpx;
+  --td-tab-track-radius: 8rpx;
+}
