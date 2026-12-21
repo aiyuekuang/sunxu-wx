@@ -7,10 +7,12 @@ const fields: SchemaField[] = [
 ];
 const form: FormSchema = { sections: [{ key: 'base', fields }] };
 const card: ListCardSchema = { idKey: 'id', titleKey: 'number' };
+const material = bindBusinessField('material', { key: 'materialId' });
+const materialRenderer: 'material' = material.rendererKey;
 // @ts-expect-error Material has no batch context.
 bindBusinessField('material', { key: 'material', props: { warehouseId: 'W1' } });
 // @ts-expect-error Unknown renderer key.
 bindBusinessField('missing', { key: 'x' });
 // @ts-expect-error Props must match the renderer.
 const invalid: SchemaField = { key: 'x', label: '物料', type: 'component', rendererKey: 'material', props: { warehouseId: 'W1' } };
-void [form, card, invalid];
+void [form, card, invalid, materialRenderer];

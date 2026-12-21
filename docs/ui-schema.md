@@ -43,6 +43,8 @@
 
 `bindBusinessField` 从集中维护的字段定义生成场景字段。绑定 key 由宿主决定，候选范围和权限由宿主负责。当前注册 `material`、`warehouse`、`productionBom`、`existingBatch`。通过 `rendererKey` 与 props 的联合类型限制配置，原生组件在 `app-schema-field` 中显式注册。
 
+字段定义同时公开值类型、变更与选择事件以及候选来源。业务项目维护场景字段标识、必填、依赖、权限和提交映射。绑定结果保留具体的 rendererKey 类型。
+
 ```ts
 import { bindBusinessField, type FormSchema } from 'sunxu-wx';
 
@@ -66,6 +68,8 @@ const schema = {
 
 `app-schema-list-card` 使用 `ListCardSchema` 描述标题、描述、状态、附加行和记录标识。传入 record 与按当前记录计算的 actions。支持 `press` 返回 `{ id }`，`action` 返回 `{ id, key }`。操作权限和业务决策由宿主计算。超过三项操作时，后续操作收进“更多”。
 
+需要进度等独立业务内容时，可使用 `details` 命名插槽。插槽位于通用信息行之后、操作区之前，业务内容由宿主维护。
+
 ```ts
 import type { ListCardSchema, DocumentAction } from 'sunxu-wx';
 
@@ -79,7 +83,9 @@ const actions: DocumentAction[] = [{ key: 'open', label: '查看' }];
 
 ```xml
 <app-schema-list-card schema="{{card}}" record="{{item}}" actions="{{item.actions}}"
-  pressable bind:press="onRecord" bind:action="onAction" />
+  pressable bind:press="onRecord" bind:action="onAction">
+  <view slot="details">{{item.progressText}}</view>
+</app-schema-list-card>
 ```
 
 ## 商业字段与操作

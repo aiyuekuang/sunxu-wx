@@ -1,6 +1,7 @@
 import { listCardView, type ListCardRecord, type ListCardSchema, type DocumentAction } from '../ListCardSchema';
 
 Component({
+  options: { multipleSlots: true },
   properties: {
     schema: { type: Object, value: {} }, record: { type: Object, value: {} },
     actions: { type: Array, value: [] }, pressable: { type: Boolean, value: false },

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { listSchema, formSchema, cardSchema } from '../examples/ui-schema.mjs';
 
@@ -33,6 +34,24 @@ function context(properties) {
   return { properties, events, triggerEvent: (...args) => events.push(args), setData() {} };
 }
 const toolbar = loadComponent('app-list-toolbar');
+const toolbarContext = context({ schema: listSchema, values: { status: 'active', priority: 'high' }, sortValue: null });
+let toolbarPatch;
+toolbarContext.setData = patch => { toolbarPatch = patch; };
+toolbar.methods.refresh.call(toolbarContext);
+assert.equal(toolbarPatch.hasQuickValues, true);
+toolbarContext.properties.values = { status: 'active' };
+toolbar.methods.refresh.call(toolbarContext);
+assert.equal(toolbarPatch.hasQuickValues, false);
+const toolbarMarkup = readFileSync(new URL('../miniprogram/components/common/app-list-toolbar/index.wxml', import.meta.url), 'utf8');
+assert.match(toolbarMarkup, /showReset="{{hasQuickValues}}"/);
+const search = loadComponent('mes-search-bar');
+const clearedSearch = context({ disabled: false, loading: false });
+clearedSearch.data = { currentValue: 'WO123' };
+clearedSearch.setData = patch => Object.assign(clearedSearch.data, patch);
+search.methods.onClear.call(clearedSearch);
+search.methods.onInput.call(clearedSearch, { detail: { value: '', trigger: 'clear' } });
+assert.deepEqual(clearedSearch.events, [['input', { value: '' }], ['clear', { value: '' }]]);
+assert.equal(clearedSearch.data.currentValue, '');
 const disabled = context({ disabled: true, schema: listSchema });
 toolbar.methods.tabChange.call(disabled, { detail: { value: 'active' } });
 toolbar.methods.quickChange.call(disabled, { detail: { key: 'priority', value: 'high' } });

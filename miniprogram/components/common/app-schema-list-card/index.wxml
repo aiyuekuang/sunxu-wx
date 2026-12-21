@@ -8,6 +8,7 @@
     <text wx:if="{{view.description}}" class="schema-card__description">{{view.description}}</text>
     <text wx:if="{{view.meta}}" class="schema-card__meta">{{view.meta}}</text>
     <mes-info-row wx:for="{{view.rows}}" wx:key="key" label="{{item.label}}" value="{{item.value}}" />
+    <slot name="details" />
     <view wx:if="{{actions.length}}" class="schema-card__actions" catchtap="stopTap" catchlongpress="stopTap">
       <button wx:for="{{visibleActions}}" wx:key="key" class="schema-card__action {{item.primary ? 'schema-card__action--primary' : ''}}"
         data-key="{{item.key}}" disabled="{{disabled || item.disabled}}" bindtap="action">{{item.label}}</button>

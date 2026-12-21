@@ -18,7 +18,7 @@
       </view>
     </view>
   </view>
-  <mes-filter-bar tabs="{{tabs}}" activeTab="{{activeTab}}" quickFilters="{{quickFilters}}" values="{{quickValues}}" customFilters="{{entityFilters}}" actions="{{headerActions}}" disabled="{{disabled}}" bind:action="headerAction" showReset="{{!entityFilters.length}}"
+  <mes-filter-bar tabs="{{tabs}}" activeTab="{{activeTab}}" quickFilters="{{quickFilters}}" values="{{quickValues}}" customFilters="{{entityFilters}}" actions="{{headerActions}}" disabled="{{disabled}}" bind:action="headerAction" showReset="{{hasQuickValues}}"
     bind:tabchange="tabChange" bind:change="quickChange" bind:reset="quickReset"
     bind:quickaction="entityAction" bind:quickclear="entityClear" />
 </view>

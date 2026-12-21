@@ -52,7 +52,11 @@ Component({
       this.triggerEvent('search', { value: this.data.currentValue || '' });
     },
     onClear(): void {
+      if (this.data.disabled || this.data.loading) return;
       this.setData({ currentValue: '' });
+      // TDesign emits a separate change with trigger=clear after clear.
+      // Forward the value here once so input-only controlled hosts also reset.
+      this.triggerEvent('input', { value: '' });
       this.triggerEvent('clear', { value: '' });
     },
   },
