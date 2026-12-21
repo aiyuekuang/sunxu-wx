@@ -19,6 +19,7 @@ Component({
     quickValues: {} as Record<string, string>,
     activeTab: '',
     hasAdvanced: false,
+    hasSort: false,
     sortVisible: false,
     sortLabel: '',
   },
@@ -49,6 +50,7 @@ Component({
         quickFilters: quick.flatMap(filter => filter.type === 'option' ? [{ key: filter.key, label: filter.label, options: filter.options }] : []),
         quickValues,
         hasAdvanced: filters.some(filter => filter.placement === 'advanced'),
+        hasSort: Boolean(schema.sort?.length),
         sortLabel: sortOption && sort ? sortOption.label + '，' + (sort.orderDir === 'ASC' ? '升序' : '降序') : '默认排序',
       });
     },

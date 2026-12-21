@@ -4,10 +4,10 @@
 
 ## 安装与注册
 
-在小程序工程的 npm 安装目录执行安装命令。
+从组件库的 `v0.1.13` 标签执行 `npm pack` 生成安装包，在小程序工程的 npm 安装目录执行安装命令。
 
 ```sh
-npm install --save-exact sunxu-wx@0.1.12
+npm install --save-exact /path/to/sunxu-wx-0.1.13.tgz
 ```
 
 在微信开发者工具中执行「工具 → 构建 npm」。在页面或组件的 JSON 中加入组件注册。

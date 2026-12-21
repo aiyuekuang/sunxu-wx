@@ -1,5 +1,5 @@
 <view class="list-toolbar">
-  <view wx:if="{{schema.search || (schema.sort || []).length || hasAdvanced}}" class="list-toolbar__actions">
+  <view wx:if="{{schema.search || hasSort || hasAdvanced}}" class="list-toolbar__actions">
     <view wx:if="{{schema.search}}" class="list-toolbar__search">
       <mes-search-bar value="{{searchValue}}" placeholder="{{schema.search.placeholder || '搜索'}}"
         ariaLabel="{{schema.search.label || '搜索'}}" inline="{{true}}" appearance="surface" mode="submit" disabled="{{disabled}}"
@@ -7,7 +7,7 @@
     </view>
     <view wx:if="{{!schema.search}}" class="list-toolbar__spacer"></view>
     <view class="list-toolbar__actions-end">
-      <view wx:if="{{(schema.sort || []).length}}" class="list-toolbar__action">
+      <view wx:if="{{hasSort}}" class="list-toolbar__action">
         <mes-icon-button iconSize="36rpx" icon="swap-vertical-outline" actionKey="sort" iconColor="{{sortActive ? '#1677ff' : '#666666'}}" label="排序方式，{{sortLabel}}"
           hasPopup="dialog" active="{{sortActive}}" pressed="{{sortActive}}" expanded="{{sortVisible}}" disabled="{{disabled}}" catch:action="sortOpen" />
       </view>
