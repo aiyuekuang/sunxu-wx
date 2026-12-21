@@ -14,7 +14,7 @@
       </app-form-field>
       <app-schema-field wx:else class="schema-form__field"
         field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
-        disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+        disabled="{{disabled}}" focused="{{focusedKey === item.key}}" bind:focus="fieldFocus" bind:confirm="fieldConfirm" bind:blur="fieldBlur" bind:change="fieldChange" bind:entityopen="entityOpen" />
     </block>
   </view>
 </view>

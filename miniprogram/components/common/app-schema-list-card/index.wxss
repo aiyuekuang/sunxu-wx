@@ -3,3 +3,9 @@
 .schema-card__title { min-width: 0; flex: 1; font-weight: 600; font-size: var(--mes-font-title, 32rpx); color: var(--mes-color-text, #1a1a1a); overflow-wrap: anywhere; }
 .schema-card__description, .schema-card__meta { color: var(--mes-color-textMuted, #666); font-size: var(--mes-font-label, 24rpx); overflow-wrap: anywhere; }
 .schema-card__actions { min-width: 0; }
+
+.schema-card__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8rpx; border-top: 1rpx solid var(--mes-color-border, #ebebeb); }
+.schema-card__action, .schema-card__more-action { min-height: 80rpx; margin: 0; padding: 0 16rpx; background: transparent; color: var(--mes-color-textSecondary, #666); font-size: var(--mes-font-label, 24rpx); line-height: 80rpx; }
+.schema-card__action::after, .schema-card__more-action::after { border: 0; }
+.schema-card__action--primary { color: var(--mes-color-primary, #1677ff); }
+.schema-card__more-action { width: 100%; text-align: left; border-bottom: 1rpx solid var(--mes-color-border, #ebebeb); }

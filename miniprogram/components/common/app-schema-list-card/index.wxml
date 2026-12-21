@@ -9,7 +9,13 @@
     <text wx:if="{{view.meta}}" class="schema-card__meta">{{view.meta}}</text>
     <mes-info-row wx:for="{{view.rows}}" wx:key="key" label="{{item.label}}" value="{{item.value}}" />
     <view wx:if="{{actions.length}}" class="schema-card__actions" catchtap="stopTap" catchlongpress="stopTap">
-      <app-document-action-bar actions="{{actions}}" variant="inline" busy="{{disabled}}" bind:action="action" />
+      <button wx:for="{{visibleActions}}" wx:key="key" class="schema-card__action {{item.primary ? 'schema-card__action--primary' : ''}}"
+        data-key="{{item.key}}" disabled="{{disabled || item.disabled}}" bindtap="action">{{item.label}}</button>
+      <button wx:if="{{moreActions.length}}" class="schema-card__action" disabled="{{disabled}}" bindtap="openMore">更多</button>
     </view>
   </view>
 </app-list-card>
+<mes-bottom-sheet visible="{{moreVisible && !disabled}}" title="操作" bind:close="closeMore">
+  <button wx:for="{{moreActions}}" wx:key="key" class="schema-card__more-action" data-key="{{item.key}}"
+    disabled="{{disabled || item.disabled}}" bindtap="action">{{item.label}}</button>
+</mes-bottom-sheet>

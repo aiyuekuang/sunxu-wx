@@ -10,6 +10,8 @@ Component({
     filterExpanded: { type: Boolean, value: false },
     sortActive: { type: Boolean, value: false },
     disabled: { type: Boolean, value: false },
+    headerActions: { type: Array, value: [] },
+    entityFilters: { type: Array, value: [] },
   },
   data: {
     tabs: [] as Array<{ key: string; label: string }>,
@@ -22,7 +24,9 @@ Component({
   },
   observers: {
     'schema,values,sortValue'() { this.refresh(); },
-    disabled(value: boolean) { if (value && this.data.sortVisible) this.setData({ sortVisible: false }); },
+    'disabled,filterExpanded'() {
+      if ((this.properties.disabled || this.properties.filterExpanded) && this.data.sortVisible) this.setData({ sortVisible: false });
+    },
   },
   lifetimes: { attached() { this.refresh(); } },
   methods: {
@@ -48,6 +52,15 @@ Component({
         sortLabel: sortOption && sort ? sortOption.label + '，' + (sort.orderDir === 'ASC' ? '升序' : '降序') : '默认排序',
       });
     },
+    headerAction(event: { detail?: { key?: string } }) {
+      if (!this.properties.disabled && event.detail?.key) this.triggerEvent('headeraction', event.detail);
+    },
+    entityAction(event: { detail?: { key?: string } }) {
+      if (!this.properties.disabled && event.detail?.key) this.triggerEvent('entityaction', event.detail);
+    },
+    entityClear(event: { detail?: { key?: string } }) {
+      if (!this.properties.disabled && event.detail?.key) this.triggerEvent('entityclear', event.detail);
+    },
     searchInput(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('input', event.detail); },
     search(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('search', event.detail); },
     clear(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('clear', event.detail); },
@@ -58,8 +71,15 @@ Component({
     },
     quickChange(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('change', event.detail); },
     quickReset() { if (!this.properties.disabled) this.triggerEvent('reset'); },
-    filterOpen() { if (!this.properties.disabled) this.triggerEvent('filteropen'); },
-    sortOpen() { if (!this.properties.disabled) this.setData({ sortVisible: true }); },
+    filterOpen(event: { detail?: { key?: string } }) {
+      if (this.properties.disabled || event.detail?.key !== 'filter') return;
+      this.setData({ sortVisible: false });
+      this.triggerEvent('filteropen');
+    },
+    sortOpen(event: { detail?: { key?: string } }) {
+      if (this.properties.disabled || this.properties.filterExpanded || event.detail?.key !== 'sort') return;
+      this.setData({ sortVisible: true });
+    },
     sortClose() { this.setData({ sortVisible: false }); },
     sortChange(event: { detail?: { value?: SchemaSortValue } }) {
       this.setData({ sortVisible: false });

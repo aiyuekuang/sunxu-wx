@@ -56,5 +56,37 @@ const field = loadComponent('app-schema-field');
 const selected = context({ field: batch, disabled: false });
 field.methods.openComponent.call(selected);
 assert.deepEqual(selected.events[0], ['entityopen', { key: 'batchId', rendererKey: 'existingBatch', props: { warehouseId: 'W1' } }]);
+const commercial = require('../miniprogram_dist/components/common/CommercialFields.js');
+const range = commercial.commercialFieldsView([{ key: 'period', label: '期间', type: 'date_range',
+  startKey: 'from', endKey: 'to', startValue: '2026-12-01', endValue: '2026-12-31', endError: '日期无效' }]);
+assert.equal(range.values.from, '2026-12-01');
+assert.equal(range.values.to, '2026-12-31');
+assert.equal(range.errors.to, '日期无效');
+
+const unlocked = context({ disabled: false, filterExpanded: false });
+unlocked.data = { sortVisible: false };
+const updates = [];
+unlocked.setData = patch => updates.push(patch);
+toolbar.methods.sortOpen.call(unlocked, { detail: { key: 'filter' } });
+assert.equal(updates.length, 0);
+toolbar.methods.sortOpen.call(unlocked, { detail: { key: 'sort' } });
+toolbar.methods.filterOpen.call(unlocked, { detail: { key: 'filter' } });
+assert.deepEqual(updates, [{ sortVisible: true }, { sortVisible: false }]);
+assert.deepEqual(unlocked.events, [['filteropen']]);
+toolbar.methods.entityAction.call(unlocked, { detail: { key: 'material' } });
+assert.deepEqual(unlocked.events[1], ['entityaction', { key: 'material' }]);
+
+const password = context({ field: { key: 'password', type: 'password' } });
+field.methods.onFocus.call(password);
+field.methods.onConfirm.call(password);
+field.methods.onBlur.call(password);
+assert.deepEqual(password.events, [['focus', { key: 'password' }], ['confirm', { key: 'password' }], ['blur', { key: 'password' }]]);
+
+const schemaCard = loadComponent('app-schema-list-card');
+const cardContext = context({ disabled: false, actions: [{ key: 'edit' }, { key: 'delete', disabled: true }] });
+cardContext.data = { view: { id: '1' } };
+schemaCard.methods.action.call(cardContext, { currentTarget: { dataset: { key: 'delete' } } });
+schemaCard.methods.action.call(cardContext, { currentTarget: { dataset: { key: 'edit' } } });
+assert.deepEqual(cardContext.events, [['action', { id: '1', key: 'edit' }]]);
 delete globalThis.Component;
 console.log('Component contracts valid');

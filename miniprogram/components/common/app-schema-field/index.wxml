@@ -5,9 +5,14 @@
 </view>
 <app-form-field wx:else label="{{field.label}}" required="{{field.required}}" hint="{{field.hint}}" error="{{error}}" variant="{{presentation === 'filter' ? 'compact' : 'default'}}">
  <view class="schema-field__control">
-  <mes-input wx:if="{{field.type === 'text' || field.type === 'number'}}" class="schema-field__full"
-    type="{{field.type === 'number' ? 'digit' : 'text'}}" value="{{textValue}}"
-    placeholder="{{field.placeholder}}" disabled="{{disabled || field.disabled}}" ariaLabel="{{field.label}}" bind:input="onInput" />
+  <view wx:if="{{field.type === 'text' || field.type === 'password' || field.type === 'number'}}" class="schema-field__input">
+    <mes-input class="schema-field__input-control"
+      type="{{field.type === 'number' ? 'digit' : 'text'}}" value="{{textValue}}"
+      password="{{field.type === 'password'}}" secureToggle="{{field.type === 'password'}}" name="{{field.key}}"
+      focus="{{focused}}" confirmType="{{field.confirmType || 'done'}}" cursorSpacing="{{field.cursorSpacing || 0}}"
+      placeholder="{{field.placeholder}}" disabled="{{disabled || field.disabled}}" ariaLabel="{{field.label}}"
+      bind:focus="onFocus" bind:input="onInput" bind:confirm="onConfirm" bind:blur="onBlur" />
+  </view>
   <app-chip-select-field wx:elif="{{field.type === 'option' && presentation === 'filter'}}" class="schema-field__full"
     options="{{field.options}}" value="{{value || ''}}" appearance="filter"
     disabled="{{disabled || field.disabled}}" bind:change="onChip" />

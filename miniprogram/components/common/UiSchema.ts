@@ -39,14 +39,16 @@ export interface FieldBase {
   hint?: string;
 }
 export type SchemaField = FieldBase & (
-  | { type: 'text' | 'number' | 'date' | 'boolean' | 'entity' }
+  | { type: 'text'; confirmType?: 'done' | 'next' | 'go' | 'search' | 'send'; cursorSpacing?: number }
+  | { type: 'password'; confirmType?: 'done' | 'next' | 'go' | 'search' | 'send'; cursorSpacing?: number }
+  | { type: 'number' | 'date' | 'boolean' | 'entity' }
   | { type: 'option'; options: FilterOption[] }
   | { type: 'date_range'; startKey: string; endKey: string }
   | ComponentSchemaField
 );
 export type SchemaFilter =
   | (FieldBase & { type: 'option'; placement: 'tab' | 'quick' | 'advanced'; options: FilterOption[] })
-  | (SchemaField & { placement: 'advanced' });
+  | (Exclude<SchemaField, { type: 'password' }> & { placement: 'advanced' });
 export interface ListToolbarSchema {
   search?: { placeholder?: string; label?: string };
   filters?: SchemaFilter[];

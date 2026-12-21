@@ -104,4 +104,5 @@
   font-size: 1.0714rem;
 }
 
-.quick-filter-row.is-disabled { opacity: 0.56; }
+.quick-filter-actions { display: flex; flex: 0 0 auto; align-items: center; }
+.quick-filter-action { display: flex; flex: 0 0 96rpx; width: 96rpx; height: 96rpx; align-items: center; justify-content: center; }

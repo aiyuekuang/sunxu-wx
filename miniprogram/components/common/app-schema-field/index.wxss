@@ -1,5 +1,12 @@
 .schema-field__picker { min-height: 80rpx; display: flex; align-items: center; padding: 0 20rpx; border: 1rpx solid var(--mes-color-border, #dedede); border-radius: 12rpx; overflow-wrap: anywhere; }
 .schema-field__placeholder { color: var(--mes-color-textMuted, #888); }
+
+.schema-field__input, .schema-field__input-control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 .schema-field__control { display: block; width: 100%; min-width: 0; flex: 1 1 0%; }
 .schema-field__full { display: block; width: 100%; min-width: 0; }
 .schema-field__switch-row { display: flex; width: 100%; min-height: 88rpx; align-items: center; justify-content: space-between; gap: 16rpx; }

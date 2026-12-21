@@ -44,9 +44,9 @@ Component({
     quickFilters: { type: Array, value: [] },
     customFilters: { type: Array, value: [] },
     actions: { type: Array, value: [] },
+    disabled: { type: Boolean, value: false },
     values: { type: Object, value: {} },
     showReset: { type: Boolean, value: true },
-    disabled: { type: Boolean, value: false },
     fullBleed: { type: Boolean, value: false },
   },
 

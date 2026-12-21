@@ -1,1 +1,7 @@
-<input class="native-input custom-class" value="{{value}}" type="{{type}}" placeholder="{{placeholder}}" disabled="{{disabled}}" password="{{password}}" focus="{{focus}}" confirm-type="{{confirmType}}" adjust-position="{{adjustPosition}}" cursor-spacing="{{cursorSpacing}}" aria-label="{{ariaLabel}}" name="{{name}}" catch:input="onInput" catch:confirm="onConfirm" catch:blur="onBlur" />
+<view wx:if="{{secureToggle && password}}" class="mes-input-secure">
+  <view class="mes-input-secure__entry"><input class="native-input custom-class mes-input-secure__input" value="{{value}}" type="{{type}}" placeholder="{{placeholder}}" disabled="{{disabled}}" password="{{!passwordVisible}}" focus="{{focus}}" confirm-type="{{confirmType}}" adjust-position="{{adjustPosition}}" cursor-spacing="{{cursorSpacing}}" aria-label="{{ariaLabel}}" name="{{name}}" catch:focus="onFocus" catch:input="onInput" catch:confirm="onConfirm" catch:blur="onBlur" /></view>
+  <button class="mes-input-secure__toggle" disabled="{{disabled}}" aria-label="{{passwordVisible ? '隐藏密码' : '显示密码'}}" bindtap="togglePassword">
+    <mes-app-icon icon="{{passwordVisible ? 'browse-off' : 'browse'}}" size="36rpx" color="#666666" />
+  </button>
+</view>
+<input wx:else class="native-input custom-class" value="{{value}}" type="{{type}}" placeholder="{{placeholder}}" disabled="{{disabled}}" password="{{password}}" focus="{{focus}}" confirm-type="{{confirmType}}" adjust-position="{{adjustPosition}}" cursor-spacing="{{cursorSpacing}}" aria-label="{{ariaLabel}}" name="{{name}}" catch:focus="onFocus" catch:input="onInput" catch:confirm="onConfirm" catch:blur="onBlur" />

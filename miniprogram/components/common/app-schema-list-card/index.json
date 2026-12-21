@@ -4,6 +4,6 @@
     "app-list-card": "../app-list-card/index",
     "mes-badge": "../mes-badge/index",
     "mes-info-row": "../mes-info-row/index",
-    "app-document-action-bar": "../app-document-action-bar/index"
+    "mes-bottom-sheet": "../mes-bottom-sheet/index"
   }
 }

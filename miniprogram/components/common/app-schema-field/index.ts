@@ -7,6 +7,7 @@ Component({
     displayLabel: { type: String, value: '' },
     error: { type: String, value: '' },
     disabled: { type: Boolean, value: false },
+    focused: { type: Boolean, value: false },
     presentation: { type: String, value: 'form' },
   },
   data: {
@@ -27,16 +28,22 @@ Component({
         ? [{ label: field.placeholder || '请选择', value: '' }, ...field.options]
         : [];
       const optionIndex = Math.max(0, options.findIndex(option => option.value === value));
-      this.setData({
-        options, optionIndex,
-        textValue: value === null || value === undefined ? '' : String(value),
-        selectedLabel: String(this.properties.displayLabel || options[optionIndex]?.label || ''),
-      });
+      const textValue = value === null || value === undefined ? '' : String(value);
+      const selectedLabel = String(this.properties.displayLabel || options[optionIndex]?.label || '');
+      const patch: Record<string, unknown> = {};
+      if (JSON.stringify(options) !== JSON.stringify(this.data.options)) patch.options = options;
+      if (optionIndex !== this.data.optionIndex) patch.optionIndex = optionIndex;
+      if (textValue !== this.data.textValue) patch.textValue = textValue;
+      if (selectedLabel !== this.data.selectedLabel) patch.selectedLabel = selectedLabel;
+      if (Object.keys(patch).length) this.setData(patch);
     },
     emitValue(value: SchemaValue) {
       const field = this.properties.field as SchemaField;
       if (!this.properties.disabled && !field.disabled) this.triggerEvent('change', { key: field.key, value });
     },
+    onFocus() { this.triggerEvent('focus', { key: (this.properties.field as SchemaField).key }); },
+    onConfirm() { this.triggerEvent('confirm', { key: (this.properties.field as SchemaField).key }); },
+    onBlur() { this.triggerEvent('blur', { key: (this.properties.field as SchemaField).key }); },
     onInput(event: { detail?: { value?: string } }) {
       this.emitValue(String(event.detail?.value ?? ''));
     },

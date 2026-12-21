@@ -1,20 +1,10 @@
-<view class="mes-search-bar {{inline ? 'mes-search-bar--inline' : ''}} {{appearance === 'pill' ? 'mes-search-bar--pill' : ''}}" aria-role="search" aria-label="{{ariaLabel}}">
-  <t-search
-    style="box-sizing:border-box;width:100%;min-width:0;flex:1 1 0%;"
-    value="{{currentValue}}"
-    placeholder="{{placeholder}}"
+<view class="mes-search-bar {{inline ? 'mes-search-bar--inline' : ''}} {{focused ? 'mes-search-bar--focused' : ''}} {{appearance === 'pill' ? 'mes-search-bar--pill' : ''}}" aria-role="search" aria-label="{{ariaLabel}}">
+  <t-search class="mes-search-bar__control" value="{{currentValue}}" placeholder="{{placeholder}}"
     action="{{!showAction || mode === 'instant' ? '' : loading ? '搜索中' : buttonText}}"
-    shape="{{appearance === 'pill' ? 'round' : 'square'}}"
-    clearable="{{true}}"
-    clear-trigger="focus"
-    disabled="{{disabled || loading}}"
-    t-class="mes-search-control"
-    t-class-input-container="mes-search-control__input"
-    t-class-input="mes-search-control__keyword"
-    t-class-action="mes-search-control__action"
-    bindchange="onInput"
-    bindsubmit="onConfirm"
-    bind:action-click="onSearch"
-    bindclear="onClear"
-  />
+    shape="{{appearance === 'pill' ? 'round' : 'square'}}" clearable="{{true}}" clear-trigger="always"
+    disabled="{{disabled || loading}}" t-class-input-container="mes-search-control"
+    t-class-input="mes-search-control__keyword" t-class-left="mes-search-control__icon"
+    t-class-clear="mes-search-control__clear" t-class-action="mes-search-control__action"
+    bindchange="onInput" bindsubmit="onConfirm" bindfocus="onFocus" bindblur="onBlur"
+    bind:action-click="onSearch" bindclear="onClear" />
 </view>

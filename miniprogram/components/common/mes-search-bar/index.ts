@@ -14,6 +14,7 @@ Component({
   },
   data: {
     currentValue: '',
+    focused: false,
   },
   lifetimes: {
     attached() {
@@ -26,7 +27,10 @@ Component({
     },
   },
   methods: {
+    onFocus() { this.setData({ focused: true }); },
+    onBlur() { this.setData({ focused: false }); },
     onInput(event: unknown): void {
+      if (event && typeof event === 'object' && 'detail' in event && event.detail && typeof event.detail === 'object' && 'trigger' in event.detail && event.detail.trigger === 'clear') return;
       const detail = event && typeof event === 'object' && 'detail' in event ? event.detail : undefined;
       const value = detail && typeof detail === 'object' && 'value' in detail ? detail.value : '';
       const normalizedValue = typeof value === 'string' ? value : '';

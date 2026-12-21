@@ -1,1 +1,39 @@
 .native-input { box-sizing: border-box; }
+.mes-input-secure {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--mes-control-height, 88rpx);
+  box-sizing: border-box;
+  border: 1rpx solid var(--mes-color-border, #ebebeb);
+  border-radius: var(--mes-radius-control, 10rpx);
+  background: var(--mes-color-surface, #fff);
+}
+.mes-input-secure__entry {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+.mes-input-secure .mes-input-secure__input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+}
+.mes-input-secure__toggle {
+  display: flex;
+  flex: 0 0 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  min-height: 80rpx;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0 4rpx 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 1;
+}
+.mes-input-secure__toggle::after { border: 0; }

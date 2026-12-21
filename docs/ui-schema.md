@@ -26,14 +26,14 @@
 
 ## 表单
 
-`FormSchema` 包含 sections，每组包含 fields。支持 text、number、date、boolean、option、entity、date_range。字段可配置 required、disabled、placeholder 和 hint。数字输入可能暂时返回字符串，宿主负责最终转换与校验。日期使用本地日期字符串。日期范围展开为起止键。
+`FormSchema` 包含 sections，每组包含 fields。支持 text、password、number、date、boolean、option、entity、date_range 和已注册的领域组件。字段可配置 required、disabled、placeholder 和 hint。数字输入可能暂时返回字符串，宿主负责最终转换与校验。日期使用本地日期字符串。日期范围展开为起止键。
 
 ```xml
 <app-schema-form sections="{{formSchema.sections}}" values="{{values}}" labels="{{entityLabels}}"
   errors="{{fieldErrors}}" disabled="{{busy}}" bind:fieldchange="onField" bind:entityopen="onEntity" />
 ```
 
-字段事件与高级筛选一致。errors 按字段键提供错误文案。组件不自动执行必填校验或发起网络请求。复杂业务字段可继续使用现有控件并由页面组合。
+表单支持 focusedKey 和 fieldfocus、fieldconfirm、fieldblur 事件。字段事件与高级筛选一致。errors 按字段键提供错误文案。组件不自动执行必填校验或发起网络请求。复杂业务字段可继续使用现有控件并由页面组合。
 
 ## 检查
 
@@ -64,7 +64,7 @@ const schema = {
 
 ## 列表卡片
 
-`app-schema-list-card` 使用 `ListCardSchema` 描述标题、描述、状态、附加行和记录标识。传入 record 与按当前记录计算的 actions。支持 `press` 返回 `{ id }`，`action` 返回 `{ id, key }`。操作权限和业务决策由宿主计算。
+`app-schema-list-card` 使用 `ListCardSchema` 描述标题、描述、状态、附加行和记录标识。传入 record 与按当前记录计算的 actions。支持 `press` 返回 `{ id }`，`action` 返回 `{ id, key }`。操作权限和业务决策由宿主计算。超过三项操作时，后续操作收进“更多”。
 
 ```ts
 import type { ListCardSchema, DocumentAction } from 'sunxu-wx';
@@ -84,4 +84,4 @@ const actions: DocumentAction[] = [{ key: 'open', label: '查看' }];
 
 ## 商业字段与操作
 
-`app-commercial-line-fields` 的旧文本字段配置继续可用。字段也可使用 `SchemaField`，附带 value、displayLabel 和 error，事件为 `change` 与 `entityopen`。审批和单据操作栏共用 `DocumentAction` 契约，操作可配置 primary 和 disabled。通用显示默认值来自主题，业务状态和副作用由宿主管理。
+`app-commercial-line-fields` 的旧文本字段配置继续可用。字段也可使用 `SchemaField`，附带 value、displayLabel 和 error。日期范围使用 startValue、endValue、startError 和 endError。事件为 `change` 与 `entityopen`。审批和单据操作栏共用 `DocumentAction` 契约，操作可配置 primary 和 disabled。通用显示默认值来自主题，业务状态和副作用由宿主管理。

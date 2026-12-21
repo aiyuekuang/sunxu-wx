@@ -1,5 +1,5 @@
-<view class="mes-tabs__scroll {{fullBleed ? 'mes-tabs__scroll--full-bleed' : ''}}">
-  <t-tabs value="{{activeKey}}" theme="tag" showBottomLine="{{false}}" spaceEvenly="{{false}}" bindchange="onSelect">
-    <t-tab-panel wx:for="{{items}}" wx:key="key" label="{{item.label}}" value="{{item.key}}" disabled="{{disabled}}" />
+<view class="mes-tabs__scroll {{fullBleed ? 'mes-tabs__scroll--full-bleed' : ''}} {{variant === 'line' ? 'mes-tabs__scroll--line' : ''}}">
+  <t-tabs value="{{activeKey}}" theme="{{variant === 'line' ? 'line' : 'tag'}}" showBottomLine="{{variant === 'line'}}" spaceEvenly="{{variant === 'line'}}" bindchange="onSelect">
+    <t-tab-panel wx:for="{{items}}" wx:key="key" label="{{item.label}}" value="{{item.key}}" disabled="{{disabled || item.disabled}}" />
   </t-tabs>
 </view>
