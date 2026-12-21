@@ -38,3 +38,50 @@
 ## 检查
 
 使用 TypeScript 的 `satisfies ListToolbarSchema` 或 `satisfies FormSchema` 检查配置。可调用 `validateListToolbarSchema` 和 `validateFormSchema` 获取结构错误列表。组件库执行 `npm run check:schema` 同时构建并检查示例配置。
+
+## 领域字段
+
+`bindBusinessField` 从集中维护的字段定义生成场景字段。绑定 key 由宿主决定，候选范围和权限由宿主负责。当前注册 `material`、`warehouse`、`productionBom`、`existingBatch`。通过 `rendererKey` 与 props 的联合类型限制配置，原生组件在 `app-schema-field` 中显式注册。
+
+```ts
+import { bindBusinessField, type FormSchema } from 'sunxu-wx';
+
+const schema = {
+  sections: [{
+    key: 'base',
+    fields: [
+      bindBusinessField('material', { key: 'materialId', required: true }),
+      bindBusinessField('existingBatch', {
+        key: 'batchId',
+        props: { materialId: 'M1', warehouseId: 'W1' },
+      }),
+    ],
+  }],
+} satisfies FormSchema;
+```
+
+领域字段与普通字段一样可用于高级筛选。选择时 `entityopen` 返回 `{ key, rendererKey, props }`，普通 entity 字段仍返回 `{ key }`。清空通过字段变更事件返回空字符串。宿主传入值及对应 labels，处理依赖清值、选择、回填和提交。新增领域组件需同时扩展类型、注册、原生渲染和测试。
+
+## 列表卡片
+
+`app-schema-list-card` 使用 `ListCardSchema` 描述标题、描述、状态、附加行和记录标识。传入 record 与按当前记录计算的 actions。支持 `press` 返回 `{ id }`，`action` 返回 `{ id, key }`。操作权限和业务决策由宿主计算。
+
+```ts
+import type { ListCardSchema, DocumentAction } from 'sunxu-wx';
+
+const card = {
+  idKey: 'id', titleKey: 'number', descriptionKey: 'customerName',
+  status: { key: 'status', options: { active: { label: '进行中', tone: 'primary' } } },
+  rows: [{ key: 'quantity', label: '数量' }],
+} satisfies ListCardSchema;
+const actions: DocumentAction[] = [{ key: 'open', label: '查看' }];
+```
+
+```xml
+<app-schema-list-card schema="{{card}}" record="{{item}}" actions="{{item.actions}}"
+  pressable bind:press="onRecord" bind:action="onAction" />
+```
+
+## 商业字段与操作
+
+`app-commercial-line-fields` 的旧文本字段配置继续可用。字段也可使用 `SchemaField`，附带 value、displayLabel 和 error，事件为 `change` 与 `entityopen`。审批和单据操作栏共用 `DocumentAction` 契约，操作可配置 primary 和 disabled。通用显示默认值来自主题，业务状态和副作用由宿主管理。

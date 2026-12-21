@@ -1,0 +1,15 @@
+<app-list-card compact="{{compact}}" pressable="{{pressable}}" disabled="{{disabled}}"
+  accessibilityLabel="{{view.title}}" bind:press="press">
+  <view wx:if="{{view}}" class="schema-card">
+    <view class="schema-card__heading">
+      <text class="schema-card__title">{{view.title}}</text>
+      <mes-badge wx:if="{{view.statusLabel}}" label="{{view.statusLabel}}" tone="{{view.statusTone}}" />
+    </view>
+    <text wx:if="{{view.description}}" class="schema-card__description">{{view.description}}</text>
+    <text wx:if="{{view.meta}}" class="schema-card__meta">{{view.meta}}</text>
+    <mes-info-row wx:for="{{view.rows}}" wx:key="key" label="{{item.label}}" value="{{item.value}}" />
+    <view wx:if="{{actions.length}}" class="schema-card__actions" catchtap="stopTap" catchlongpress="stopTap">
+      <app-document-action-bar actions="{{actions}}" variant="inline" busy="{{disabled}}" bind:action="action" />
+    </view>
+  </view>
+</app-list-card>

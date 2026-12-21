@@ -46,6 +46,7 @@ Component({
     actions: { type: Array, value: [] },
     values: { type: Object, value: {} },
     showReset: { type: Boolean, value: true },
+    disabled: { type: Boolean, value: false },
     fullBleed: { type: Boolean, value: false },
   },
 
@@ -61,6 +62,9 @@ Component({
   },
 
   observers: {
+    disabled(value: boolean) {
+      if (value && this.data.panelVisible) this.setData({ panelVisible: false });
+    },
     tabs(tabs: MiniFilterOption[]) {
       this.setData({ tabItems: (tabs || []).map((tab) => ({ key: tab.key ?? tab.value ?? '', label: tab.label })) });
     },
@@ -107,26 +111,31 @@ Component({
 
   methods: {
     onMesTabsChange(event: { detail?: { key?: string } }) {
+      if (this.properties.disabled) return;
       const value = event.detail?.key;
       if (value === undefined) return;
       this.triggerEvent("tabchange", { value });
     },
 
     openCustomFilter(event: FilterTapEvent) {
+      if (this.properties.disabled) return;
       const key = event.currentTarget.dataset.key;
       if (key) this.triggerEvent("quickaction", { key });
     },
 
     clearCustomFilterAction(event: { detail?: { key?: string } }) {
+      if (this.properties.disabled) return;
       const key = event.detail?.key;
       if (key) this.triggerEvent("quickclear", { key });
     },
 
     onToolbarAction(event: { detail?: { key?: string } }) {
+      if (this.properties.disabled) return;
       if (event.detail?.key) this.triggerEvent("action", { key: event.detail.key });
     },
 
     openQuickFilter(event: FilterTapEvent) {
+      if (this.properties.disabled) return;
       const key = event.currentTarget.dataset.key;
       if (!key) return;
 
@@ -145,6 +154,7 @@ Component({
     },
 
     selectQuickOption(event: FilterTapEvent) {
+      if (this.properties.disabled) return;
       const value = event.currentTarget.dataset.value;
       const key = this.data.activeFilterKey as string;
       if (!key || value === undefined) return;
@@ -167,6 +177,7 @@ Component({
     },
 
     resetFilters() {
+      if (this.properties.disabled) return;
       this.setData({ panelVisible: false, activeValue: "" });
       this.triggerEvent("reset");
     },

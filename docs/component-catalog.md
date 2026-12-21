@@ -93,6 +93,13 @@
 | [`mes-section-header`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-section-header) | `mes-badge` | 宿主能力适配 |
 | [`mes-state`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-state) | `t-button`, `t-empty`, `t-loading` | 保留原契约 |
 | [`mes-tabs`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-tabs) | `t-tabs`, `t-tab-panel` | 保留原契约 |
+| [`app-schema-list-card`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/app-schema-list-card) | 见组件注册 | 公开组件 |
+| [`mes-button`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-button) | 见组件注册 | 公开组件 |
+| [`mes-cell`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-cell) | 见组件注册 | 公开组件 |
+| [`mes-checkbox`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-checkbox) | 见组件注册 | 公开组件 |
+| [`mes-input`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-input) | 见组件注册 | 公开组件 |
+| [`mes-switch`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-switch) | 见组件注册 | 公开组件 |
+| [`mes-textarea`](https://github.com/aiyuekuang/sunxu-wx/tree/main/miniprogram/components/common/mes-textarea) | 见组件注册 | 公开组件 |
 
 ## 文字按钮、复选框和内容行
 
@@ -100,3 +107,10 @@
 - `mes-checkbox` 提供 checked、disabled、label、value 和自定义图标插槽，`change` 返回选中状态。
 - `mes-cell` 展示 title、note 和 description、note、right-icon 插槽，点击触发 `click`。
 - `app-fab` 的 `bottomOffset` 设置安全区之上的偏移，默认 28px。
+
+## Schema 与业务字段入口
+
+- 表单、筛选与领域字段契约见 [Schema 文档](ui-schema.md)。
+- `app-schema-list-card` 使用 `ListCardSchema`、记录和操作配置。
+- `bindBusinessField` 引用领域字段默认定义，渲染由 `app-schema-field` 的原生组件注册负责。
+- `app-approval-action-bar` 复用 `app-document-action-bar` 的操作契约。

@@ -22,3 +22,9 @@ export const formSchema = {
     { key: 'enabled', label: '启用', type: 'boolean' },
   ] }],
 };
+
+export const cardSchema = {
+  idKey: 'id', titleKey: 'number', descriptionKey: 'customer',
+  status: { key: 'status', options: { active: { label: '进行中', tone: 'primary' } } },
+  rows: [{ key: 'quantity', label: '数量' }],
+};

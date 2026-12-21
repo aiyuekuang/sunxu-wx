@@ -1,18 +1,18 @@
 <view class="list-toolbar">
-  <view wx:if="{{schema.search || schema.sort.length || hasAdvanced}}" class="list-toolbar__actions">
+  <view wx:if="{{schema.search || (schema.sort || []).length || hasAdvanced}}" class="list-toolbar__actions">
     <view wx:if="{{schema.search}}" class="list-toolbar__search">
       <mes-search-bar value="{{searchValue}}" placeholder="{{schema.search.placeholder || '搜索'}}"
         ariaLabel="{{schema.search.label || '搜索'}}" inline="{{true}}" mode="submit" disabled="{{disabled}}"
         bind:input="searchInput" bind:search="search" bind:clear="clear" />
     </view>
     <view wx:if="{{!schema.search}}" class="list-toolbar__spacer"></view>
-    <mes-icon-button wx:if="{{schema.sort.length}}" icon="swap-vertical-outline" label="排序方式，{{sortLabel}}"
+    <mes-icon-button wx:if="{{(schema.sort || []).length}}" icon="swap-vertical-outline" label="排序方式，{{sortLabel}}"
       hasPopup="dialog" active="{{sortActive}}" expanded="{{sortVisible}}" disabled="{{disabled}}" bind:action="sortOpen" />
     <app-filter-action-button wx:if="{{hasAdvanced}}" icon="filter" accessibilityLabel="筛选"
       iconOnly="{{true}}" active="{{advancedCount > 0}}" expanded="{{filterExpanded}}"
       disabled="{{disabled}}" bind:action="filterOpen" />
   </view>
-  <mes-filter-bar tabs="{{tabs}}" activeTab="{{activeTab}}" quickFilters="{{quickFilters}}" values="{{quickValues}}"
+  <mes-filter-bar disabled="{{disabled}}" tabs="{{tabs}}" activeTab="{{activeTab}}" quickFilters="{{quickFilters}}" values="{{quickValues}}"
     bind:tabchange="tabChange" bind:change="quickChange" bind:reset="quickReset" />
 </view>
 <app-list-sort-sheet visible="{{sortVisible}}" options="{{schema.sort || []}}" value="{{sortValue}}"

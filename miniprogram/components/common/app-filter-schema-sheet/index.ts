@@ -23,6 +23,7 @@ Component({
       const errors = this.properties.errors as Record<string, string>;
       this.setData({ items: fields.map(field => ({
         ...fieldView(field, values, labels, errors),
+        error: errors[field.key] || (field.type === 'date_range' ? errors[field.startKey] || errors[field.endKey] || '' : ''),
         startValue: field.type === 'date_range' ? String(values[field.startKey] || '') : '',
         endValue: field.type === 'date_range' ? String(values[field.endKey] || '') : '',
       })) });

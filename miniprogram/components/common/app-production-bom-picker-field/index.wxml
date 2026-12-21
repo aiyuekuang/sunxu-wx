@@ -1,1 +1,1 @@
-<app-entity-picker-field label="{{label}}" value="{{value}}" placeholder="{{placeholder}}" required="{{required}}" disabled="{{disabled}}" error="{{error}}" entityType="production-bom" bind:choose="choose" bind:clear="clear"/>
+<app-entity-picker-field label="{{label}}" value="{{value}}" placeholder="{{placeholder}}" required="{{required}}" clearable="{{clearable}}" disabled="{{disabled}}" error="{{error}}" entityType="production-bom" bind:choose="choose" bind:clear="clear"/>

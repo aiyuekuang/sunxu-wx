@@ -19,6 +19,19 @@
     placeholder="{{field.placeholder || '请选择日期'}}" disabled="{{disabled || field.disabled}}" bind:change="onDate" />
   <mes-switch wx:elif="{{field.type === 'boolean'}}" checked="{{value === true}}" ariaLabel="{{field.label}}"
     disabled="{{disabled || field.disabled}}" bind:change="onBoolean" />
+  <block wx:elif="{{field.type === 'component'}}">
+    <app-material-picker-field wx:if="{{field.rendererKey === 'material'}}" class="schema-field__full"
+      label="" value="{{displayLabel}}" placeholder="{{field.placeholder || '请选择物料'}}" disabled="{{disabled || field.disabled}}" clearable bind:choose="openComponent" bind:clear="clearEntity" />
+    <app-warehouse-picker-field wx:elif="{{field.rendererKey === 'warehouse'}}" class="schema-field__full"
+      label="" value="{{displayLabel}}" placeholder="{{field.placeholder || '请选择仓库'}}" disabled="{{disabled || field.disabled}}" clearable bind:choose="openComponent" bind:clear="clearEntity" />
+    <app-production-bom-picker-field wx:elif="{{field.rendererKey === 'productionBom'}}" class="schema-field__full"
+      label="" value="{{displayLabel}}" placeholder="{{field.placeholder || '请选择生产BOM'}}" disabled="{{disabled || field.disabled}}" clearable bind:choose="openComponent" bind:clear="clearEntity" />
+    <app-existing-batch-picker-field wx:elif="{{field.rendererKey === 'existingBatch'}}" class="schema-field__full"
+      label="" value="{{displayLabel}}" placeholder="{{field.placeholder || '选择已有批次'}}" disabled="{{disabled || field.disabled}}" clearable
+      ownerType="{{field.props.ownerType}}" ownerRefId="{{field.props.ownerRefId}}" materialId="{{field.props.materialId}}"
+      warehouseId="{{field.props.warehouseId}}" mode="{{field.props.mode}}" sourceDocType="{{field.props.sourceDocType}}"
+      customerId="{{field.props.customerId}}" disabledReason="{{field.props.disabledReason}}" bind:choose="openComponent" bind:clear="clearEntity" />
+  </block>
   <app-entity-picker-field wx:elif="{{field.type === 'entity'}}" class="schema-field__full" label=""
     value="{{displayLabel}}" placeholder="{{field.placeholder || '请选择'}}" clearable="{{true}}" disabled="{{disabled || field.disabled}}" bind:choose="openEntity" bind:clear="clearEntity" />
  </view>

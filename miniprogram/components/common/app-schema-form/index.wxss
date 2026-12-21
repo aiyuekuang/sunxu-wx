@@ -1,3 +1,6 @@
 .schema-form, .schema-form__section { display: flex; flex-direction: column; gap: 20rpx; }
 .schema-form__title { font-size: 30rpx; font-weight: 600; color: var(--mes-color-text, #1a1a1a); }
 .schema-form__field { display: block; min-width: 0; }
+
+.schema-form__range { display: flex; align-items: center; gap: 12rpx; min-width: 0; }
+.schema-form__date { flex: 1 1 0%; min-width: 0; }

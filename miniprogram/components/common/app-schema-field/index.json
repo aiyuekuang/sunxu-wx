@@ -7,6 +7,10 @@
     "mes-picker": "../mes-picker/index",
     "mes-switch": "../mes-switch/index",
     "app-date-picker-field": "../app-date-picker-field/index",
-    "app-entity-picker-field": "../app-entity-picker-field/index"
+    "app-entity-picker-field": "../app-entity-picker-field/index",
+    "app-material-picker-field": "../app-material-picker-field/index",
+    "app-warehouse-picker-field": "../app-warehouse-picker-field/index",
+    "app-production-bom-picker-field": "../app-production-bom-picker-field/index",
+    "app-existing-batch-picker-field": "../app-existing-batch-picker-field/index"
   }
 }

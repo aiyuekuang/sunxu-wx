@@ -10,7 +10,27 @@ export interface SchemaSortOption {
   defaultDir: SortDirection;
   directions: SortDirection[];
 }
-interface FieldBase {
+export interface FieldRendererProps {
+  material: Record<string, never>;
+  warehouse: Record<string, never>;
+  productionBom: Record<string, never>;
+  existingBatch: {
+    ownerType?: string; ownerRefId?: string; materialId?: string; warehouseId?: string;
+    mode?: string; sourceDocType?: string; customerId?: string; disabledReason?: string;
+  };
+}
+export type FieldRendererKey = keyof FieldRendererProps;
+export const fieldRendererKeys = {
+  material: true, warehouse: true, productionBom: true, existingBatch: true,
+} as const satisfies Record<FieldRendererKey, true>;
+function isFieldRendererKey(key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(fieldRendererKeys, key);
+}
+export type ComponentSchemaField = {
+  [K in FieldRendererKey]: { type: 'component'; rendererKey: K; props?: FieldRendererProps[K] }
+}[FieldRendererKey];
+
+export interface FieldBase {
   key: string;
   label: string;
   required?: boolean;
@@ -22,6 +42,7 @@ export type SchemaField = FieldBase & (
   | { type: 'text' | 'number' | 'date' | 'boolean' | 'entity' }
   | { type: 'option'; options: FilterOption[] }
   | { type: 'date_range'; startKey: string; endKey: string }
+  | ComponentSchemaField
 );
 export type SchemaFilter =
   | (FieldBase & { type: 'option'; placement: 'tab' | 'quick' | 'advanced'; options: FilterOption[] })
@@ -49,15 +70,6 @@ export function fieldView(field: SchemaField, values: SchemaValues, labels: Reco
     error: errors[field.key] || '',
   };
 }
-export function expandFields(fields: SchemaField[]): SchemaField[] {
-  return fields.flatMap(field => field.type === 'date_range'
-    ? [
-      { key: field.startKey, label: field.label + '（起）', type: 'date' as const, disabled: field.disabled },
-      { key: field.endKey, label: field.label + '（止）', type: 'date' as const, disabled: field.disabled },
-    ]
-    : [field]);
-}
-
 /** Check schema structure before integrating a page. Business validation belongs to the host. */
 export function validateListToolbarSchema(schema: ListToolbarSchema): string[] {
   const errors: string[] = [];
@@ -72,6 +84,9 @@ export function validateListToolbarSchema(schema: ListToolbarSchema): string[] {
     if (filter.placement === 'tab') tabs++;
     const filterKey = filter.key;
     if (filter.placement !== 'advanced' && filter.type !== 'option') errors.push('快捷筛选必须使用选项：' + filterKey);
+    if (filter.type === 'component' && !isFieldRendererKey(filter.rendererKey)) {
+      errors.push('未知字段组件：' + filter.key);
+    }
     if (filter.type === 'option') {
       const values = new Set<string>();
       for (const option of filter.options) {
@@ -106,6 +121,9 @@ export function validateFormSchema(schema: FormSchema): string[] {
       for (const key of field.type === 'date_range' ? [field.key, field.startKey, field.endKey] : [field.key]) {
         if (!key || fields.has(key)) errors.push('表单字段键为空或重复：' + key);
         fields.add(key);
+      }
+      if (field.type === 'component' && !isFieldRendererKey(field.rendererKey)) {
+        errors.push('未知字段组件：' + field.key);
       }
       if (field.type === 'option' && new Set(field.options.map(option => option.value)).size !== field.options.length) {
         errors.push('选项值重复：' + field.key);

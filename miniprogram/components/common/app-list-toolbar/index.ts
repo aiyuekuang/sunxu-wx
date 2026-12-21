@@ -20,7 +20,10 @@ Component({
     sortVisible: false,
     sortLabel: '',
   },
-  observers: { 'schema,values,sortValue'() { this.refresh(); } },
+  observers: {
+    'schema,values,sortValue'() { this.refresh(); },
+    disabled(value: boolean) { if (value && this.data.sortVisible) this.setData({ sortVisible: false }); },
+  },
   lifetimes: { attached() { this.refresh(); } },
   methods: {
     refresh() {
@@ -45,21 +48,22 @@ Component({
         sortLabel: sortOption && sort ? sortOption.label + '，' + (sort.orderDir === 'ASC' ? '升序' : '降序') : '默认排序',
       });
     },
-    searchInput(event: { detail: unknown }) { this.triggerEvent('input', event.detail); },
-    search(event: { detail: unknown }) { this.triggerEvent('search', event.detail); },
-    clear(event: { detail: unknown }) { this.triggerEvent('clear', event.detail); },
+    searchInput(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('input', event.detail); },
+    search(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('search', event.detail); },
+    clear(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('clear', event.detail); },
     tabChange(event: { detail?: { value?: string } }) {
+      if (this.properties.disabled) return;
       const tab = (this.properties.schema as ListToolbarSchema).filters?.find(filter => filter.placement === 'tab');
       if (tab) this.triggerEvent('tabchange', { key: tab.key, value: event.detail?.value || '' });
     },
-    quickChange(event: { detail: unknown }) { this.triggerEvent('change', event.detail); },
-    quickReset() { this.triggerEvent('reset'); },
+    quickChange(event: { detail: unknown }) { if (!this.properties.disabled) this.triggerEvent('change', event.detail); },
+    quickReset() { if (!this.properties.disabled) this.triggerEvent('reset'); },
     filterOpen() { if (!this.properties.disabled) this.triggerEvent('filteropen'); },
     sortOpen() { if (!this.properties.disabled) this.setData({ sortVisible: true }); },
     sortClose() { this.setData({ sortVisible: false }); },
     sortChange(event: { detail?: { value?: SchemaSortValue } }) {
       this.setData({ sortVisible: false });
-      if (event.detail?.value) this.triggerEvent('sortchange', event.detail.value);
+      if (!this.properties.disabled && event.detail?.value) this.triggerEvent('sortchange', event.detail.value);
     },
   },
 });

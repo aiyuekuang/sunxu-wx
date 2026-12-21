@@ -2,7 +2,7 @@
 
 来源为通用 `mes-wx` 的 `main`，固定提交 `499084fe153fb160aa0ec7fb8d40c5ceb9e30b38`。目标为 `aiyuekuang/sunxu-wx`，交付原生微信小程序 npm 组件包，沿用 TypeScript、WXML、WXSS 和 TDesign `1.16.0`。
 
-[组件目录](component-catalog.md)覆盖源 `miniprogram/components/common` 的全部 85 个原生组件。组件目录结构和现有命名保留，组件注册使用包内相对路径。状态、选择器、筛选器和 Tab 的 5 个 TypeScript 类型模块一并保留。源组件映射表属于迁移参考，运行包使用本仓库的组件目录。
+[组件目录](component-catalog.md)覆盖源 `miniprogram/components/common` 的原生组件。组件目录结构和现有命名保留，组件注册使用包内相对路径。状态、选择器、筛选器和 Tab 的 5 个 TypeScript 类型模块一并保留。源组件映射表属于迁移参考，运行包使用本仓库的组件目录。
 
 | 范围 | 迁移方式 | 依赖与差异 |
 | --- | --- | --- |

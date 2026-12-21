@@ -1,0 +1,5 @@
+.schema-card { min-width: 0; display: flex; flex-direction: column; gap: 12rpx; }
+.schema-card__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12rpx; }
+.schema-card__title { min-width: 0; flex: 1; font-weight: 600; font-size: var(--mes-font-title, 32rpx); color: var(--mes-color-text, #1a1a1a); overflow-wrap: anywhere; }
+.schema-card__description, .schema-card__meta { color: var(--mes-color-textMuted, #666); font-size: var(--mes-font-label, 24rpx); overflow-wrap: anywhere; }
+.schema-card__actions { min-width: 0; }

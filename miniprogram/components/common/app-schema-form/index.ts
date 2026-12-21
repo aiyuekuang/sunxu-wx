@@ -1,4 +1,4 @@
-import { expandFields, fieldView, type SchemaFormSection, type SchemaValues } from '../UiSchema';
+import { fieldView, type SchemaFormSection, type SchemaValues } from '../UiSchema';
 
 Component({
   properties: {
@@ -8,7 +8,7 @@ Component({
     errors: { type: Object, value: {} },
     disabled: { type: Boolean, value: false },
   },
-  data: { items: [] as Array<{ key: string; title?: string; fields: ReturnType<typeof fieldView>[] }> },
+  data: { items: [] as Array<{ key: string; title?: string; fields: Array<ReturnType<typeof fieldView> & { startValue: string; endValue: string; startError: string; endError: string }> }> },
   observers: { 'sections,values,labels,errors'() { this.refresh(); } },
   lifetimes: { attached() { this.refresh(); } },
   methods: {
@@ -18,8 +18,18 @@ Component({
       const labels = this.properties.labels as Record<string, string>;
       const errors = this.properties.errors as Record<string, string>;
       this.setData({ items: sections.map(section => ({
-        ...section, fields: expandFields(section.fields).map(field => fieldView(field, values, labels, errors)),
+        ...section, fields: section.fields.map(field => ({
+          ...fieldView(field, values, labels, errors),
+          startValue: field.type === 'date_range' ? String(values[field.startKey] ?? '') : '',
+          endValue: field.type === 'date_range' ? String(values[field.endKey] ?? '') : '',
+          startError: field.type === 'date_range' ? errors[field.startKey] || '' : '',
+          endError: field.type === 'date_range' ? errors[field.endKey] || '' : '',
+        })),
       })) });
+    },
+    dateChange(event: { currentTarget?: { dataset?: { key?: string } }; detail?: { value?: string } }) {
+      const key = event.currentTarget?.dataset?.key;
+      if (key && !this.properties.disabled) this.triggerEvent('fieldchange', { key, value: event.detail?.value || '' });
     },
     fieldChange(event: { detail: unknown }) { this.triggerEvent('fieldchange', event.detail); },
     entityOpen(event: { detail: unknown }) { this.triggerEvent('entityopen', event.detail); },

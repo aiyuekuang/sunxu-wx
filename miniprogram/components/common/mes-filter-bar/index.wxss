@@ -103,3 +103,5 @@
   color: var(--mes-color-primary, #1677FF);
   font-size: 1.0714rem;
 }
+
+.quick-filter-row.is-disabled { opacity: 0.56; }

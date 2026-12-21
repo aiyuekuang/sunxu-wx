@@ -20,7 +20,8 @@
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
     "prepack": "npm run build",
-    "check:schema": "npm run build && node scripts/check-ui-schema.mjs"
+    "check:schema": "npm run build && node scripts/check-ui-schema.mjs",
+    "check:contracts": "npm run build && node scripts/check-component-contracts.mjs && tsc --noEmit --strict --skipLibCheck --target ES2020 --module commonjs tests/schema-types.ts"
   },
   "dependencies": {
     "tdesign-miniprogram": "1.16.0"

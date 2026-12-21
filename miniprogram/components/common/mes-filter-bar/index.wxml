@@ -1,5 +1,5 @@
 <view wx:if="{{tabs.length || quickFilters.length || customFilters.length || actions.length}}" class="filter-bar {{fullBleed ? 'filter-bar--full-bleed' : ''}}">
-  <view wx:if="{{quickFilters.length || customFilters.length || actions.length}}" class="quick-filter-row">
+  <view wx:if="{{quickFilters.length || customFilters.length || actions.length}}" class="quick-filter-row {{disabled ? 'is-disabled' : ''}}">
     <scroll-view class="quick-filter-scroll" scroll-x show-scrollbar="{{false}}">
       <view class="quick-filter-list">
         <view
@@ -21,7 +21,7 @@
           bindtap="openCustomFilter"
         >
           <text class="quick-filter-text">{{filter.value || filter.label}}</text>
-          <mes-icon-button wx:if="{{filter.value}}" icon="close" iconSize="28rpx" size="compact" actionKey="{{filter.key}}" label="清除{{filter.label}}筛选" catch:action="clearCustomFilterAction" />
+          <mes-icon-button wx:if="{{filter.value}}" icon="close" iconSize="28rpx" size="compact" actionKey="{{filter.key}}" disabled="{{disabled}}" label="清除{{filter.label}}筛选" catch:action="clearCustomFilterAction" />
           <mes-app-icon wx:else class="quick-filter-arrow" icon="chevron-down" size="24rpx" aria-hidden="true" />
         </view>
         <mes-icon-button
@@ -31,19 +31,19 @@
           icon="{{action.icon}}"
           iconSize="40rpx"
           label="{{action.label}}"
-          actionKey="{{action.key}}"
+          actionKey="{{action.key}}" disabled="{{disabled}}"
           active="{{action.active}}"
           pressed="{{action.active}}"
           bind:action="onToolbarAction"
         />
       </view>
     </scroll-view>
-    <view wx:if="{{showReset && hasActiveFilters}}" class="quick-filter-reset" bindtap="resetFilters">重置</view>
+    <view wx:if="{{!disabled && showReset && hasActiveFilters}}" class="quick-filter-reset" bindtap="resetFilters">重置</view>
   </view>
 
-  <mes-tabs wx:if="{{tabs.length}}" items="{{tabItems}}" activeKey="{{activeTab}}" full-bleed="{{fullBleed}}" bindchange="onMesTabsChange" />
+  <mes-tabs wx:if="{{tabs.length}}" items="{{tabItems}}" activeKey="{{activeTab}}" disabled="{{disabled}}" full-bleed="{{fullBleed}}" bindchange="onMesTabsChange" />
 
-  <mes-bottom-sheet visible="{{panelVisible}}" title="{{activeFilterLabel}}" bind:close="closePanel">
+  <mes-bottom-sheet visible="{{panelVisible && !disabled}}" title="{{activeFilterLabel}}" bind:close="closePanel">
     <view class="filter-panel-options">
       <view
         class="filter-option {{activeValue === '' ? 'selected' : ''}}"

@@ -1,4 +1,8 @@
 {
   "component": true,
-  "usingComponents": { "app-schema-field": "../app-schema-field/index" }
+  "usingComponents": {
+    "app-schema-field": "../app-schema-field/index",
+    "app-form-field": "../app-form-field/index",
+    "app-date-picker-field": "../app-date-picker-field/index"
+  }
 }

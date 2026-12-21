@@ -1,1 +1,2 @@
-<view class="app-commercial-fields"><view wx:for="{{fields}}" wx:key="key" class="app-commercial-fields__field"><text class="app-commercial-fields__label">{{item.label}}</text><input value="{{item.value}}" placeholder="{{item.placeholder}}" disabled="{{disabled || item.disabled}}" data-key="{{item.key}}" bindinput="onInput"/></view></view>
+<app-schema-form sections="{{sections}}" values="{{values}}" labels="{{labels}}" errors="{{errors}}"
+  disabled="{{disabled}}" bind:fieldchange="fieldChange" bind:entityopen="entityOpen" />

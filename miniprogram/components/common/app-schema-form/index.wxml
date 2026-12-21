@@ -1,8 +1,20 @@
 <view class="schema-form">
   <view wx:for="{{items}}" wx:for-item="section" wx:key="key" class="schema-form__section">
     <text wx:if="{{section.title}}" class="schema-form__title">{{section.title}}</text>
-    <app-schema-field wx:for="{{section.fields}}" wx:key="key" class="schema-form__field"
-      field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
-      disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+    <block wx:for="{{section.fields}}" wx:key="key">
+      <app-form-field wx:if="{{item.field.type === 'date_range'}}" class="schema-form__field"
+        label="{{item.field.label}}" required="{{item.field.required}}" hint="{{item.field.hint}}" error="{{item.error || item.startError || item.endError}}">
+        <view class="schema-form__range">
+          <app-date-picker-field class="schema-form__date" label="" compact value="{{item.startValue}}" placeholder="开始日期"
+            maximumDate="{{item.endValue}}" disabled="{{disabled || item.field.disabled}}" data-key="{{item.field.startKey}}" bind:change="dateChange" />
+          <text>—</text>
+          <app-date-picker-field class="schema-form__date" label="" compact value="{{item.endValue}}" placeholder="结束日期"
+            minimumDate="{{item.startValue}}" disabled="{{disabled || item.field.disabled}}" data-key="{{item.field.endKey}}" bind:change="dateChange" />
+        </view>
+      </app-form-field>
+      <app-schema-field wx:else class="schema-form__field"
+        field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
+        disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+    </block>
   </view>
 </view>

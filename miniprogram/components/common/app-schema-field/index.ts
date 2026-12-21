@@ -58,6 +58,12 @@ Component({
       const field = this.properties.field as SchemaField;
       if (!this.properties.disabled && !field.disabled) this.triggerEvent('entityopen', { key: field.key });
     },
+    openComponent() {
+      const field = this.properties.field as SchemaField;
+      if (field.type === 'component' && !this.properties.disabled && !field.disabled) {
+        this.triggerEvent('entityopen', { key: field.key, rendererKey: field.rendererKey, props: field.props || {} });
+      }
+    },
     clearEntity() { this.emitValue(''); },
   },
 });
