@@ -3,6 +3,7 @@ export interface DocumentAction {
   key: string;
   label: string;
   primary?: boolean;
+  tone?: 'danger';
   disabled?: boolean;
 }
 export interface ListCardRow {

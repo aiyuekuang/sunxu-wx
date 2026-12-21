@@ -102,6 +102,10 @@ field.methods.onBlur.call(password);
 assert.deepEqual(password.events, [['focus', { key: 'password' }], ['confirm', { key: 'password' }], ['blur', { key: 'password' }]]);
 
 const schemaCard = loadComponent('app-schema-list-card');
+assert.ok(schemaCard.properties.accessibilityLabel);
+assert.ok(schemaCard.properties.accessibilityHint);
+const cardMarkup = readFileSync(new URL('../miniprogram/components/common/app-schema-list-card/index.wxml', import.meta.url), 'utf8');
+assert.match(cardMarkup, /item\.tone === 'danger'/);
 const cardContext = context({ disabled: false, actions: [{ key: 'edit' }, { key: 'delete', disabled: true }] });
 cardContext.data = { view: { id: '1' } };
 schemaCard.methods.action.call(cardContext, { currentTarget: { dataset: { key: 'delete' } } });

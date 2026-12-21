@@ -68,6 +68,8 @@ const schema = {
 
 `app-schema-list-card` 使用 `ListCardSchema` 描述标题、描述、状态、附加行和记录标识。传入 record 与按当前记录计算的 actions。支持 `press` 返回 `{ id }`，`action` 返回 `{ id, key }`。操作权限和业务决策由宿主计算。超过三项操作时，后续操作收进“更多”。
 
+破坏性操作可设置 `tone: 'danger'`，宿主负责确认和执行。卡片支持 `accessibilityLabel` 和 `accessibilityHint`，未设置标签时使用标题。
+
 需要进度等独立业务内容时，可使用 `details` 命名插槽。插槽位于通用信息行之后、操作区之前，业务内容由宿主维护。
 
 ```ts

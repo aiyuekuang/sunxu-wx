@@ -6,6 +6,7 @@ Component({
     schema: { type: Object, value: {} }, record: { type: Object, value: {} },
     actions: { type: Array, value: [] }, pressable: { type: Boolean, value: false },
     disabled: { type: Boolean, value: false }, compact: { type: Boolean, value: false },
+    accessibilityLabel: { type: String, value: '' }, accessibilityHint: { type: String, value: '' },
   },
   data: {
     view: null as ReturnType<typeof listCardView> | null,

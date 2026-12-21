@@ -1,5 +1,5 @@
 <app-list-card compact="{{compact}}" pressable="{{pressable}}" disabled="{{disabled}}"
-  accessibilityLabel="{{view.title}}" bind:press="press">
+  accessibilityLabel="{{accessibilityLabel || view.title}}" accessibilityHint="{{accessibilityHint}}" bind:press="press">
   <view wx:if="{{view}}" class="schema-card">
     <view class="schema-card__heading">
       <text class="schema-card__title">{{view.title}}</text>
@@ -10,13 +10,13 @@
     <mes-info-row wx:for="{{view.rows}}" wx:key="key" label="{{item.label}}" value="{{item.value}}" />
     <slot name="details" />
     <view wx:if="{{actions.length}}" class="schema-card__actions" catchtap="stopTap" catchlongpress="stopTap">
-      <button wx:for="{{visibleActions}}" wx:key="key" class="schema-card__action {{item.primary ? 'schema-card__action--primary' : ''}}"
+      <button wx:for="{{visibleActions}}" wx:key="key" class="schema-card__action {{item.primary ? 'schema-card__action--primary' : ''}} {{item.tone === 'danger' ? 'schema-card__action--danger' : ''}}"
         data-key="{{item.key}}" disabled="{{disabled || item.disabled}}" bindtap="action">{{item.label}}</button>
       <button wx:if="{{moreActions.length}}" class="schema-card__action" disabled="{{disabled}}" bindtap="openMore">更多</button>
     </view>
   </view>
 </app-list-card>
 <mes-bottom-sheet visible="{{moreVisible && !disabled}}" title="操作" bind:close="closeMore">
-  <button wx:for="{{moreActions}}" wx:key="key" class="schema-card__more-action" data-key="{{item.key}}"
+  <button wx:for="{{moreActions}}" wx:key="key" class="schema-card__more-action {{item.tone === 'danger' ? 'schema-card__action--danger' : ''}}" data-key="{{item.key}}"
     disabled="{{disabled || item.disabled}}" bindtap="action">{{item.label}}</button>
 </mes-bottom-sheet>
