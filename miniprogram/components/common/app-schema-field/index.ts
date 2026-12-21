@@ -7,6 +7,7 @@ Component({
     displayLabel: { type: String, value: '' },
     error: { type: String, value: '' },
     disabled: { type: Boolean, value: false },
+    presentation: { type: String, value: 'form' },
   },
   data: {
     options: [] as Array<{ label: string; value: string }>,
@@ -42,6 +43,10 @@ Component({
     onOption(event: { detail?: { value?: number | string } }) {
       const option = this.data.options[Number(event.detail?.value)];
       if (option) this.emitValue(option.value);
+    },
+    onChip(event: { detail?: { value?: string } }) {
+      const value = String(event.detail?.value ?? '');
+      this.emitValue(this.properties.value === value ? '' : value);
     },
     onBoolean(event: { detail?: { value?: boolean } }) {
       this.emitValue(Boolean(event.detail?.value));

@@ -22,6 +22,8 @@
 
 搜索事件返回 `{ value }`，标签和快捷筛选返回 `{ key, value }`。清除快捷选项时 value 可能为 undefined。重置只涉及快捷筛选。排序返回 `{ orderBy, orderDir }`。高级面板传入 `SchemaField[]`，通常从 filters 中选取 advanced 项。字段变化返回 `{ key, value }`，实体选择返回 `{ key }`。宿主维护草稿，应用时校验并提交，关闭时丢弃草稿。外部实体选择期间使用 suspended 隐藏面板。labels 按字段键提供实体名称。
 
+高级筛选的选项以可换行的胶囊展示，点击已选项清除该条件；布尔条件使用同一行的标签和开关，实体选择控件占满可用宽度。表单继续使用表单字段的默认呈现。`app-schema-field` 的 `presentation="filter"` 用于该筛选呈现。
+
 ## 表单
 
 `FormSchema` 包含 sections，每组包含 fields。支持 text、number、date、boolean、option、entity、date_range。字段可配置 required、disabled、placeholder 和 hint。数字输入可能暂时返回字符串，宿主负责最终转换与校验。日期使用本地日期字符串。日期范围展开为起止键。

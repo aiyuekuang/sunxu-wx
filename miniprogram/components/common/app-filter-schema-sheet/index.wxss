@@ -1,3 +1,6 @@
 .schema-sheet { display: flex; flex-direction: column; gap: 20rpx; padding: 8rpx 0 20rpx; }
 .schema-sheet__field { display: block; min-width: 0; }
+.schema-sheet__range { display: flex; width: 100%; min-width: 0; align-items: center; gap: 8rpx; }
+.schema-sheet__date { display: block; flex: 1 1 0%; min-width: 0; }
+.schema-sheet__separator { flex: none; color: var(--mes-color-textMuted, #888); }
 .schema-sheet__error { color: var(--mes-color-error, #d9363e); font-size: 24rpx; }

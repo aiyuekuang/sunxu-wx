@@ -1,1 +1,6 @@
 .app-chip-select__chips{display:flex;flex-wrap:wrap;gap:12rpx}.app-chip-select__chip{min-height:62rpx;padding:0 20rpx;margin:0;border:1rpx solid #e5e7eb;border-radius:999rpx;background:#f5f6f8;color:#555;font-size:24rpx}.app-chip-select__chip.is-selected{border-color:#1677ff;background:#e8f3ff;color:#1677ff;font-weight:600}
+.app-chip-select__target { display: flex; align-items: center; min-height: 88rpx; min-width: 88rpx; width: auto; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; line-height: 1.4; }
+.app-chip-select__target::after { border: 0; }
+.app-chip-select__filter-chip { box-sizing: border-box; min-height: 56rpx; max-width: 100%; display: flex; align-items: center; padding: 0 20rpx; border: 1rpx solid transparent; border-radius: 999rpx; background: var(--mes-color-surfaceSecondary, #f5f6f8); color: var(--mes-color-textSecondary, #666); font-size: 24rpx; white-space: normal; overflow-wrap: anywhere; }
+.app-chip-select__filter-chip.is-selected { border-color: var(--mes-color-primary, #1677ff); background: var(--mes-color-primary, #1677ff); color: var(--mes-color-textOnPrimary, #fff); }
+.app-chip-select__target[disabled] { opacity: .45; }

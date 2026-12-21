@@ -2,9 +2,23 @@
   resetText="重置条件" confirmText="应用筛选" confirmDisabled="{{disabled}}" resetDisabled="{{disabled}}"
   bind:close="close" bind:reset="reset" bind:confirm="apply">
   <view class="schema-sheet">
-    <app-schema-field wx:for="{{items}}" wx:key="key" class="schema-sheet__field"
-      field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
-      disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+    <block wx:for="{{items}}" wx:key="key">
+      <app-form-field wx:if="{{item.field.type === 'date_range'}}" class="schema-sheet__field"
+        label="{{item.field.label}}" variant="compact" error="{{item.error}}">
+        <view class="schema-sheet__range">
+          <app-date-picker-field class="schema-sheet__date" label="" compact="{{true}}" value="{{item.startValue}}"
+            placeholder="开始日期" maximumDate="{{item.endValue}}" disabled="{{disabled || item.field.disabled}}"
+            data-key="{{item.field.startKey}}" bind:change="dateChange" />
+          <text class="schema-sheet__separator">—</text>
+          <app-date-picker-field class="schema-sheet__date" label="" compact="{{true}}" value="{{item.endValue}}"
+            placeholder="结束日期" minimumDate="{{item.startValue}}" disabled="{{disabled || item.field.disabled}}"
+            data-key="{{item.field.endKey}}" bind:change="dateChange" />
+        </view>
+      </app-form-field>
+      <app-schema-field wx:else class="schema-sheet__field"
+        field="{{item.field}}" value="{{item.value}}" displayLabel="{{item.displayLabel}}" error="{{item.error}}"
+        presentation="filter" disabled="{{disabled}}" bind:change="fieldChange" bind:entityopen="entityOpen" />
+    </block>
     <text wx:if="{{error}}" class="schema-sheet__error" aria-role="alert">{{error}}</text>
   </view>
 </mes-bottom-sheet>

@@ -2,6 +2,7 @@
   "component": true,
   "usingComponents": {
     "app-form-field": "../app-form-field/index",
+    "app-chip-select-field": "../app-chip-select-field/index",
     "mes-input": "../mes-input/index",
     "mes-picker": "../mes-picker/index",
     "mes-switch": "../mes-switch/index",

@@ -1,1 +1,8 @@
-<view class="app-chip-select"><view class="app-chip-select__chips"><button wx:for="{{visibleOptions}}" wx:key="value" class="app-chip-select__chip {{item.selected ? 'is-selected' : ''}}" data-value="{{item.value || item.id}}" disabled="{{disabled}}" bindtap="select">{{item.label || item.name}}</button></view></view>
+<view class="app-chip-select"><view class="app-chip-select__chips">
+  <button wx:for="{{visibleOptions}}" wx:key="value"
+    class="{{appearance === 'filter' ? 'app-chip-select__target' : 'app-chip-select__chip'}} {{item.selected ? 'is-selected' : ''}}"
+    data-value="{{item.value || item.id}}" disabled="{{disabled}}" aria-pressed="{{item.selected}}" bindtap="select">
+    <view wx:if="{{appearance === 'filter'}}" class="app-chip-select__filter-chip {{item.selected ? 'is-selected' : ''}}">{{item.label || item.name}}</view>
+    <block wx:else>{{item.label || item.name}}</block>
+  </button>
+</view></view>

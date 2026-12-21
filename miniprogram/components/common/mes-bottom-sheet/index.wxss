@@ -12,6 +12,7 @@
 
 .mes-bottom-sheet__header {
   display: flex;
+  width: 100%;
   min-height: 80rpx;
   flex: 0 0 auto;
   align-items: center;
@@ -25,7 +26,8 @@
   font-weight: 600;
 }
 
-.mes-bottom-sheet__heading { display: flex; min-width: 0; flex-direction: column; gap: 4rpx; }
+.mes-bottom-sheet__heading { display: flex; min-width: 0; flex: 1 1 0%; flex-direction: column; gap: 4rpx; }
+.mes-bottom-sheet__close { flex: 0 0 auto; }
 .mes-bottom-sheet__subtitle { color: var(--mes-color-textSecondary, #666666); font-size: 24rpx; }
 
 .mes-bottom-sheet__body {
